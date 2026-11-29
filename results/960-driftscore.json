@@ -1,0 +1,58 @@
+{
+  "by_kind": {
+    "byte_flip": {
+      "flagged": 50,
+      "flagged_rate": 1.0,
+      "named_exact": 50,
+      "named_exact_rate": 1.0,
+      "trajectories": 50
+    },
+    "drop_step": {
+      "flagged": 0,
+      "flagged_rate": 0.0,
+      "named_exact": 0,
+      "named_exact_rate": 0.0,
+      "trajectories": 50
+    },
+    "reorder": {
+      "flagged": 50,
+      "flagged_rate": 1.0,
+      "named_exact": 50,
+      "named_exact_rate": 1.0,
+      "trajectories": 50
+    },
+    "truncate": {
+      "flagged": 0,
+      "flagged_rate": 0.0,
+      "named_exact": 0,
+      "named_exact_rate": 0.0,
+      "trajectories": 50
+    }
+  },
+  "detection": {
+    "flagged": 100,
+    "flagged_rate": 0.5,
+    "mutated_trajectories": 200,
+    "named_exact": 100,
+    "named_step_exact_rate": 0.5
+  },
+  "provenance": {
+    "command": "agentreplay driftscore --seed 7 --trajectories 200 --turns 120 --out results/960-driftscore.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T16:07:24Z",
+    "wall_s": 0.078614266
+  },
+  "seed": 7,
+  "skipped_inapplicable": 0,
+  "trajectories": 200,
+  "turns": 120
+}

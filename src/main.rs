@@ -136,6 +136,18 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Inject one seeded mutation per synthetic trajectory and score whether
+    /// replay flags drift and names the injected step.
+    Driftscore {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        trajectories: usize,
+        #[arg(long)]
+        turns: usize,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     Ordersweep {
         #[arg(long)]
         seed: u64,
@@ -318,6 +330,24 @@ fn main() -> anyhow::Result<()> {
                 "started_at": iso(started),
                 "seeds": [seed],
                 "command": format!("agentreplay perturb --seed {seed} --trajectories {trajectories} --turns {turns} --sensitivity {sensitivity} --out {}", out.display()),
+                "hardware": "cpu",
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
+            });
+            std::fs::write(&out, serde_json::to_vec_pretty(&v)?)?;
+            println!("wrote {}", out.display());
+        }
+        Cmd::Driftscore { seed, trajectories, turns, out } => {
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let t0 = std::time::Instant::now();
+            let r = agentreplay::driftscore::run(seed, trajectories, turns);
+            let mut v = serde_json::to_value(&r)?;
+            v["provenance"] = serde_json::json!({
+                "started_at": iso(started),
+                "seeds": [seed],
+                "command": format!("agentreplay driftscore --seed {seed} --trajectories {trajectories} --turns {turns} --out {}", out.display()),
                 "hardware": "cpu",
                 "wall_s": t0.elapsed().as_secs_f64(),
                 "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],

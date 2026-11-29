@@ -45,3 +45,11 @@ Hypothesis: with a stub that changes its next response with probability 0.3 when
 Metric: `/divergence/first_step_detection_rate`. Expected: about 0.3 (range 0.2-0.4); recorded-endpoint detection 0.0.
 
 Falsifier: first_step_detection_rate outside 0.2 to 0.4 for the request-sensitive stub, or any detection by the position-keyed recorded endpoint.
+
+## 2026-11-29T16:07:17Z driftscore proposal:0d32f65f95399dbd2ad05cbfb206cfb92618b2724c8bccb189b59f43d359661e
+
+Hypothesis: over 200 seeded 120-turn synthetic trajectories (seed 7) with one mutation each, split equally across byte flip, adjacent response reorder, dropped step and tail truncation, replay against an endpoint built from the unmutated record names the exactly injected step in a share between 0.5 and 0.8 of all trajectories: byte flips and reorders are named exactly, while tail truncation is never flagged because the walk ends cleanly, so overall detection stays below 1.0.
+
+Metric: `/detection/named_step_exact_rate`. Expected: about 0.65 (range 0.5-0.8), below 1.0 because tail truncation is missed.
+
+Falsifier: named_step_exact_rate outside 0.5 to 0.8, or any truncated trajectory flagged as drift, or byte-flip exact naming below 1.0.

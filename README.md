@@ -102,3 +102,9 @@ Reproduce: `cargo run --locked -q --release -- ordersweep --seed 7 --trajectorie
 `agentreplay perturb` changes one recorded tool result per synthetic trajectory, carries the change into the next request, and replays against a request-sensitive stub (changes its response with probability 0.3 on a differing request) and against the position-keyed recorded endpoint.
 In `results/808-perturb.json` the request-sensitive stub flags drift at the first affected response in 0.305 of 200 trajectories (61 of 200), and the recorded endpoint flags 0.0.
 Reproduce: `cargo run --locked -q --release -- perturb --seed 7 --trajectories 200 --turns 120 --sensitivity 0.3 --out results/808-perturb.json`
+
+## Drift score
+
+`agentreplay driftscore` applies one seeded mutation to each synthetic trajectory (byte flip, adjacent response reorder, dropped response, tail truncation, 50 of 200 each) and replays it against an endpoint built from the unmutated record.
+In `results/960-driftscore.json` replay names the injected step in 0.5 of 200 trajectories: byte flips and reorders in 1.0 each, dropped responses and tail truncations in 0.0 (flagged_rate 0.5, 120 turns).
+Reproduce: `cargo run --locked -q --release -- driftscore --seed 7 --trajectories 200 --turns 120 --out results/960-driftscore.json`

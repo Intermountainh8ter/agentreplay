@@ -9,6 +9,7 @@
 pub mod chance;
 pub mod consistency;
 pub mod cutpoint;
+pub mod driftscore;
 pub mod emptyfloor;
 pub mod http;
 pub mod ordersweep;
