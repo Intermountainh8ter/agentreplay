@@ -114,3 +114,9 @@ Reproduce: `cargo run --locked -q --release -- driftscore --seed 7 --trajectorie
 `agentreplay hashdetect` applies the driftscore mutations (50 of 200 each: byte flip, adjacent response reorder, dropped response, tail truncation) and compares the chained `trajectory_hash` against the unmutated record.
 In `results/966-hashdetect.json` the hash comparison detects every drift type at a detection_rate of 1.0, including dropped responses and tail truncations that the replay walk in `results/960-driftscore.json` flags in 0.0, and flags 0.0 of 200 unchanged copies (120 turns).
 Reproduce: `cargo run --locked -q --release -- hashdetect --seed 7 --trajectories 200 --turns 120 --out results/966-hashdetect.json`
+
+## Boundary floor
+
+`agentreplay boundary` sweeps the share of non-deterministic boundary turns in synthetic records (vocabulary 8, re-draw probability 0.5) and compares cut-point replay with a constant-output row on trajectory-level exact match.
+In `results/1031-boundaryfloor.json` the cut-point exact-match rate is 1.0 at share 0.0, 0.58 at 0.01, 0.395 at 0.02, 0.1 at 0.05 and 0.0 at 0.1, while the constant-output row stays at 0.0 of 200 trajectories; the first share where the two are indistinguishable is 0.1.
+Reproduce: `cargo run --locked -q --release -- boundary --seed 7 --trajectories 200 --turns 120 --vocab 8 --redraw-prob 0.5 --shares 0.0,0.01,0.02,0.05,0.1,0.2,0.5 --out results/1031-boundaryfloor.json`

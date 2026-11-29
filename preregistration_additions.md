@@ -61,3 +61,11 @@ Hypothesis: over 200 seeded 120-turn synthetic trajectories (seed 7), 50 per dri
 Metric: `/by_drift_type/ordering/detection_rate`. Expected: 1.0 (range 1.0-1.0); unchanged-copy false-alarm rate 0.0.
 
 Falsifier: any drift type with detection_rate below 1.0, any unchanged copy flagged, or first-differing-step localisation below 1.0 for byte flips.
+
+## 2026-11-29T22:13:54Z boundary proposal:019ce933c0c61ee60c4fc39ed77f8f0054b7b696be2fff0838ff8752180ccb7d
+
+Hypothesis: over 200 seeded 120-turn synthetic trajectories (seed 7) with response vocabulary 8, where each boundary turn re-draws its response with probability 0.5 on replay and non-boundary turns are served from the record, the smallest boundary share on the grid {0.0,0.01,0.02,0.05,0.1,0.2,0.5} at which the cut-point replay's trajectory-level exact-match rate falls to or below that of the constant-output replay row (0.0 of 200 on non-constant records) is between 0.05 and 0.1, with exact match 1.0 at share 0.0.
+
+Metric: `/replay/indistinguishable_boundary_share`. Expected: about 0.1 (range 0.05-0.1); exact match decreases monotonically with share; constant-output row stays at 0.0.
+
+Falsifier: a non-monotone exact-match curve, exact match below 1.0 at boundary share 0.0, a constant-output row above 0.0, or an indistinguishable share outside 0.05 to 0.1.

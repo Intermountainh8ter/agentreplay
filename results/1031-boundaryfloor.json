@@ -1,0 +1,70 @@
+{
+  "provenance": {
+    "command": "agentreplay boundary --seed 7 --trajectories 200 --turns 120 --vocab 8 --redraw-prob 0.5 --shares 0,0.01,0.02,0.05,0.1,0.2,0.5 --out results/1031-boundaryfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T22:14:03Z",
+    "wall_s": 0.003087225
+  },
+  "redraw_prob": 0.5,
+  "replay": {
+    "indistinguishable_boundary_share": 0.1,
+    "monotone_non_increasing": true,
+    "rows": [
+      {
+        "boundary_share": 0.0,
+        "constant_exact_match_rate": 0.0,
+        "cutpoint_at_or_below_constant": false,
+        "cutpoint_exact_match_rate": 1.0
+      },
+      {
+        "boundary_share": 0.01,
+        "constant_exact_match_rate": 0.0,
+        "cutpoint_at_or_below_constant": false,
+        "cutpoint_exact_match_rate": 0.58
+      },
+      {
+        "boundary_share": 0.02,
+        "constant_exact_match_rate": 0.0,
+        "cutpoint_at_or_below_constant": false,
+        "cutpoint_exact_match_rate": 0.395
+      },
+      {
+        "boundary_share": 0.05,
+        "constant_exact_match_rate": 0.0,
+        "cutpoint_at_or_below_constant": false,
+        "cutpoint_exact_match_rate": 0.1
+      },
+      {
+        "boundary_share": 0.1,
+        "constant_exact_match_rate": 0.0,
+        "cutpoint_at_or_below_constant": true,
+        "cutpoint_exact_match_rate": 0.0
+      },
+      {
+        "boundary_share": 0.2,
+        "constant_exact_match_rate": 0.0,
+        "cutpoint_at_or_below_constant": true,
+        "cutpoint_exact_match_rate": 0.0
+      },
+      {
+        "boundary_share": 0.5,
+        "constant_exact_match_rate": 0.0,
+        "cutpoint_at_or_below_constant": true,
+        "cutpoint_exact_match_rate": 0.0
+      }
+    ]
+  },
+  "seed": 7,
+  "trajectories": 200,
+  "turns": 120,
+  "vocab": 8
+}

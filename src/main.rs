@@ -160,6 +160,24 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Sweep the non-deterministic boundary share of cut-point replay against
+    /// a constant-output row.
+    Boundary {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        trajectories: usize,
+        #[arg(long)]
+        turns: usize,
+        #[arg(long)]
+        vocab: usize,
+        #[arg(long)]
+        redraw_prob: f64,
+        #[arg(long, value_delimiter = ',')]
+        shares: Vec<f64>,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     Ordersweep {
         #[arg(long)]
         seed: u64,
@@ -305,6 +323,25 @@ fn main() -> anyhow::Result<()> {
                 "started_at": iso(started),
                 "seeds": [seed],
                 "command": format!("agentreplay emptyfloor --seed {seed} --tasks {tasks} --accept-share {accept_share} --unsolvable-share {unsolvable_share} --out {}", out.display()),
+                "hardware": "cpu",
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
+            });
+            std::fs::write(&out, serde_json::to_vec_pretty(&v)?)?;
+            println!("wrote {}", out.display());
+        }
+        Cmd::Boundary { seed, trajectories, turns, vocab, redraw_prob, shares, out } => {
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let t0 = std::time::Instant::now();
+            let r = agentreplay::boundary::run(seed, trajectories, turns, vocab, redraw_prob, &shares);
+            let mut v = serde_json::to_value(&r)?;
+            let shares_s: Vec<String> = shares.iter().map(|c| c.to_string()).collect();
+            v["provenance"] = serde_json::json!({
+                "started_at": iso(started),
+                "seeds": [seed],
+                "command": format!("agentreplay boundary --seed {seed} --trajectories {trajectories} --turns {turns} --vocab {vocab} --redraw-prob {redraw_prob} --shares {} --out {}", shares_s.join(","), out.display()),
                 "hardware": "cpu",
                 "wall_s": t0.elapsed().as_secs_f64(),
                 "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
