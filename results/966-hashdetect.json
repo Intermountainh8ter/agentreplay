@@ -1,0 +1,56 @@
+{
+  "by_drift_type": {
+    "byte_flip": {
+      "detected": 50,
+      "detection_rate": 1.0,
+      "localised_exact": 50,
+      "localised_exact_rate": 1.0,
+      "trajectories": 50
+    },
+    "dropped_response": {
+      "detected": 50,
+      "detection_rate": 1.0,
+      "localised_exact": 50,
+      "localised_exact_rate": 1.0,
+      "trajectories": 50
+    },
+    "ordering": {
+      "detected": 50,
+      "detection_rate": 1.0,
+      "localised_exact": 50,
+      "localised_exact_rate": 1.0,
+      "trajectories": 50
+    },
+    "tail_truncation": {
+      "detected": 50,
+      "detection_rate": 1.0,
+      "localised_exact": 0,
+      "localised_exact_rate": 0.0,
+      "trajectories": 50
+    }
+  },
+  "false_alarm": {
+    "false_alarm_rate": 0.0,
+    "flagged": 0,
+    "unchanged_copies": 200
+  },
+  "provenance": {
+    "command": "agentreplay hashdetect --seed 7 --trajectories 200 --turns 120 --out results/966-hashdetect.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T16:31:33Z",
+    "wall_s": 0.339627586
+  },
+  "seed": 7,
+  "skipped_inapplicable": 0,
+  "trajectories": 200,
+  "turns": 120
+}

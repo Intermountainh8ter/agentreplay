@@ -108,3 +108,9 @@ Reproduce: `cargo run --locked -q --release -- perturb --seed 7 --trajectories 2
 `agentreplay driftscore` applies one seeded mutation to each synthetic trajectory (byte flip, adjacent response reorder, dropped response, tail truncation, 50 of 200 each) and replays it against an endpoint built from the unmutated record.
 In `results/960-driftscore.json` replay names the injected step in 0.5 of 200 trajectories: byte flips and reorders in 1.0 each, dropped responses and tail truncations in 0.0 (flagged_rate 0.5, 120 turns).
 Reproduce: `cargo run --locked -q --release -- driftscore --seed 7 --trajectories 200 --turns 120 --out results/960-driftscore.json`
+
+## Hash detector floor
+
+`agentreplay hashdetect` applies the driftscore mutations (50 of 200 each: byte flip, adjacent response reorder, dropped response, tail truncation) and compares the chained `trajectory_hash` against the unmutated record.
+In `results/966-hashdetect.json` the hash comparison detects every drift type at a detection_rate of 1.0, including dropped responses and tail truncations that the replay walk in `results/960-driftscore.json` flags in 0.0, and flags 0.0 of 200 unchanged copies (120 turns).
+Reproduce: `cargo run --locked -q --release -- hashdetect --seed 7 --trajectories 200 --turns 120 --out results/966-hashdetect.json`

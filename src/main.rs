@@ -148,6 +148,18 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Apply the driftscore mutations and score the chained trajectory-hash
+    /// comparison per drift type, with a false-alarm rate on unchanged copies.
+    Hashdetect {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        trajectories: usize,
+        #[arg(long)]
+        turns: usize,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     Ordersweep {
         #[arg(long)]
         seed: u64,
@@ -348,6 +360,24 @@ fn main() -> anyhow::Result<()> {
                 "started_at": iso(started),
                 "seeds": [seed],
                 "command": format!("agentreplay driftscore --seed {seed} --trajectories {trajectories} --turns {turns} --out {}", out.display()),
+                "hardware": "cpu",
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
+            });
+            std::fs::write(&out, serde_json::to_vec_pretty(&v)?)?;
+            println!("wrote {}", out.display());
+        }
+        Cmd::Hashdetect { seed, trajectories, turns, out } => {
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let t0 = std::time::Instant::now();
+            let r = agentreplay::hashdetect::run(seed, trajectories, turns);
+            let mut v = serde_json::to_value(&r)?;
+            v["provenance"] = serde_json::json!({
+                "started_at": iso(started),
+                "seeds": [seed],
+                "command": format!("agentreplay hashdetect --seed {seed} --trajectories {trajectories} --turns {turns} --out {}", out.display()),
                 "hardware": "cpu",
                 "wall_s": t0.elapsed().as_secs_f64(),
                 "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],

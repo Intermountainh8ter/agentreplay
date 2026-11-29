@@ -11,6 +11,7 @@ pub mod consistency;
 pub mod cutpoint;
 pub mod driftscore;
 pub mod emptyfloor;
+pub mod hashdetect;
 pub mod http;
 pub mod ordersweep;
 pub mod perturb;

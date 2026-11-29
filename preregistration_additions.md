@@ -53,3 +53,11 @@ Hypothesis: over 200 seeded 120-turn synthetic trajectories (seed 7) with one mu
 Metric: `/detection/named_step_exact_rate`. Expected: about 0.65 (range 0.5-0.8), below 1.0 because tail truncation is missed.
 
 Falsifier: named_step_exact_rate outside 0.5 to 0.8, or any truncated trajectory flagged as drift, or byte-flip exact naming below 1.0.
+
+## 2026-11-29T16:31:27Z hashdetect proposal:4b2f0cef945132865088c3b66c4c61d24713ec97623084635810beb020cd7b4e
+
+Hypothesis: over 200 seeded 120-turn synthetic trajectories (seed 7), 50 per drift type, comparing trajectory_hash against the unmutated record detects every drift type at rate 1.0 including tail truncation and dropped responses, which the replay walk misses in results/960-driftscore.json, and flags 0.0 of 200 unchanged copies; the first differing step_hash index equals the injected step in byte flips and reorders.
+
+Metric: `/by_drift_type/ordering/detection_rate`. Expected: 1.0 (range 1.0-1.0); unchanged-copy false-alarm rate 0.0.
+
+Falsifier: any drift type with detection_rate below 1.0, any unchanged copy flagged, or first-differing-step localisation below 1.0 for byte flips.
