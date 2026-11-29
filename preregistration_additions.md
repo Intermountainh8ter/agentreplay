@@ -69,3 +69,11 @@ Hypothesis: over 200 seeded 120-turn synthetic trajectories (seed 7) with respon
 Metric: `/replay/indistinguishable_boundary_share`. Expected: about 0.1 (range 0.05-0.1); exact match decreases monotonically with share; constant-output row stays at 0.0.
 
 Falsifier: a non-monotone exact-match curve, exact match below 1.0 at boundary share 0.0, a constant-output row above 0.0, or an indistinguishable share outside 0.05 to 0.1.
+
+## 2026-11-29T22:33:03Z recordedshare proposal:6b015bf7e241d36c2369e590a08bb2c51d50cce2a28b4cc060228a2e1778cf7c
+
+Hypothesis: over 200 seeded 120-turn synthetic trajectories (seed 7), vocabulary 8, boundary share 0.05 and re-draw probability 0.5, where boundary turns captured in the record are served from it and uncaptured boundary turns re-draw live, trajectory-level exact match is 1.0 at recorded share 1.0, between 0.20 and 0.34 at recorded share 0.5 (closed form about 0.27), and between 0.03 and 0.12 at recorded share 0.0 (closed form about 0.07), decreasing monotonically as recorded share falls.
+
+Metric: `/replay/exact_match_at_half_recorded`. Expected: about 0.27 (range 0.20-0.34), monotone non-increasing as recorded share falls, 1.0 at recorded share 1.0.
+
+Falsifier: a non-monotone curve, exact match below 1.0 at recorded share 1.0, exact match at recorded share 0.5 outside 0.20 to 0.34, or exact match at recorded share 0.0 outside 0.03 to 0.12.

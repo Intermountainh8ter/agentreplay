@@ -16,6 +16,7 @@ pub mod hashdetect;
 pub mod http;
 pub mod ordersweep;
 pub mod perturb;
+pub mod recordedshare;
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};

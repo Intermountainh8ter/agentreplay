@@ -178,6 +178,26 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Sweep the share of boundary turns captured in the record at a fixed
+    /// boundary share.
+    Recordedshare {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        trajectories: usize,
+        #[arg(long)]
+        turns: usize,
+        #[arg(long)]
+        vocab: usize,
+        #[arg(long)]
+        redraw_prob: f64,
+        #[arg(long)]
+        boundary_share: f64,
+        #[arg(long, value_delimiter = ',')]
+        recorded_shares: Vec<f64>,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     Ordersweep {
         #[arg(long)]
         seed: u64,
@@ -342,6 +362,25 @@ fn main() -> anyhow::Result<()> {
                 "started_at": iso(started),
                 "seeds": [seed],
                 "command": format!("agentreplay boundary --seed {seed} --trajectories {trajectories} --turns {turns} --vocab {vocab} --redraw-prob {redraw_prob} --shares {} --out {}", shares_s.join(","), out.display()),
+                "hardware": "cpu",
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
+            });
+            std::fs::write(&out, serde_json::to_vec_pretty(&v)?)?;
+            println!("wrote {}", out.display());
+        }
+        Cmd::Recordedshare { seed, trajectories, turns, vocab, redraw_prob, boundary_share, recorded_shares, out } => {
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let t0 = std::time::Instant::now();
+            let r = agentreplay::recordedshare::run(seed, trajectories, turns, vocab, redraw_prob, boundary_share, &recorded_shares);
+            let mut v = serde_json::to_value(&r)?;
+            let shares_s: Vec<String> = recorded_shares.iter().map(|c| c.to_string()).collect();
+            v["provenance"] = serde_json::json!({
+                "started_at": iso(started),
+                "seeds": [seed],
+                "command": format!("agentreplay recordedshare --seed {seed} --trajectories {trajectories} --turns {turns} --vocab {vocab} --redraw-prob {redraw_prob} --boundary-share {boundary_share} --recorded-shares {} --out {}", shares_s.join(","), out.display()),
                 "hardware": "cpu",
                 "wall_s": t0.elapsed().as_secs_f64(),
                 "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],

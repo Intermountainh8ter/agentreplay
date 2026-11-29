@@ -1,0 +1,54 @@
+{
+  "boundary_share": 0.05,
+  "provenance": {
+    "command": "agentreplay recordedshare --seed 7 --trajectories 200 --turns 120 --vocab 8 --redraw-prob 0.5 --boundary-share 0.05 --recorded-shares 0,0.25,0.5,0.75,1 --out results/1035-recordedshare.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T22:33:10Z",
+    "wall_s": 0.001987511
+  },
+  "redraw_prob": 0.5,
+  "replay": {
+    "exact_match_at_half_recorded": 0.245,
+    "monotone_non_increasing_as_recorded_falls": true,
+    "rows": [
+      {
+        "closed_form": 0.07035955875120306,
+        "exact_match_rate": 0.07,
+        "recorded_share": 0.0
+      },
+      {
+        "closed_form": 0.1373697966001206,
+        "exact_match_rate": 0.135,
+        "recorded_share": 0.25
+      },
+      {
+        "closed_form": 0.2672073032568797,
+        "exact_match_rate": 0.245,
+        "recorded_share": 0.5
+      },
+      {
+        "closed_form": 0.5178596586121735,
+        "exact_match_rate": 0.565,
+        "recorded_share": 0.75
+      },
+      {
+        "closed_form": 1.0,
+        "exact_match_rate": 1.0,
+        "recorded_share": 1.0
+      }
+    ]
+  },
+  "seed": 7,
+  "trajectories": 200,
+  "turns": 120,
+  "vocab": 8
+}

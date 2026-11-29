@@ -120,3 +120,9 @@ Reproduce: `cargo run --locked -q --release -- hashdetect --seed 7 --trajectorie
 `agentreplay boundary` sweeps the share of non-deterministic boundary turns in synthetic records (vocabulary 8, re-draw probability 0.5) and compares cut-point replay with a constant-output row on trajectory-level exact match.
 In `results/1031-boundaryfloor.json` the cut-point exact-match rate is 1.0 at share 0.0, 0.58 at 0.01, 0.395 at 0.02, 0.1 at 0.05 and 0.0 at 0.1, while the constant-output row stays at 0.0 of 200 trajectories; the first share where the two are indistinguishable is 0.1.
 Reproduce: `cargo run --locked -q --release -- boundary --seed 7 --trajectories 200 --turns 120 --vocab 8 --redraw-prob 0.5 --shares 0.0,0.01,0.02,0.05,0.1,0.2,0.5 --out results/1031-boundaryfloor.json`
+
+## Recorded-share floor
+
+`agentreplay recordedshare` fixes the boundary share at 0.05 (vocabulary 8, re-draw probability 0.5) and sweeps the share of boundary turns captured in the record, comparing trajectory-level exact match with the closed form (1 - s(1-r)p(1-1/V))^T.
+In `results/1035-recordedshare.json` exact match is 0.07 at recorded share 0.0, 0.135 at 0.25, 0.245 at 0.5, 0.565 at 0.75 and 1.0 at 1.0 over 200 trajectories; the closed form gives 0.07035955875120306 at 0.0 and 0.2672073032568797 at 0.5, and the curve is monotone.
+Reproduce: `cargo run --locked -q --release -- recordedshare --seed 7 --trajectories 200 --turns 120 --vocab 8 --redraw-prob 0.5 --boundary-share 0.05 --recorded-shares 0.0,0.25,0.5,0.75,1.0 --out results/1035-recordedshare.json`
