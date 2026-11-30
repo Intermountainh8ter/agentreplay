@@ -160,6 +160,20 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Mutate tool arguments, results and call presence and report the miss
+    /// rate of the replay walk, the presence assertions and the trajectory hash.
+    Toolmiss {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        trajectories: usize,
+        #[arg(long)]
+        turns: usize,
+        #[arg(long)]
+        call_share: f64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Sweep the non-deterministic boundary share of cut-point replay against
     /// a constant-output row.
     Boundary {
@@ -454,6 +468,24 @@ fn main() -> anyhow::Result<()> {
                 "started_at": iso(started),
                 "seeds": [seed],
                 "command": format!("agentreplay hashdetect --seed {seed} --trajectories {trajectories} --turns {turns} --out {}", out.display()),
+                "hardware": "cpu",
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
+            });
+            std::fs::write(&out, serde_json::to_vec_pretty(&v)?)?;
+            println!("wrote {}", out.display());
+        }
+        Cmd::Toolmiss { seed, trajectories, turns, call_share, out } => {
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let t0 = std::time::Instant::now();
+            let r = agentreplay::toolmiss::run(seed, trajectories, turns, call_share);
+            let mut v = serde_json::to_value(&r)?;
+            v["provenance"] = serde_json::json!({
+                "started_at": iso(started),
+                "seeds": [seed],
+                "command": format!("agentreplay toolmiss --seed {seed} --trajectories {trajectories} --turns {turns} --call-share {call_share} --out {}", out.display()),
                 "hardware": "cpu",
                 "wall_s": t0.elapsed().as_secs_f64(),
                 "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],

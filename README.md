@@ -126,3 +126,9 @@ Reproduce: `cargo run --locked -q --release -- boundary --seed 7 --trajectories 
 `agentreplay recordedshare` fixes the boundary share at 0.05 (vocabulary 8, re-draw probability 0.5) and sweeps the share of boundary turns captured in the record, comparing trajectory-level exact match with the closed form (1 - s(1-r)p(1-1/V))^T.
 In `results/1035-recordedshare.json` exact match is 0.07 at recorded share 0.0, 0.135 at 0.25, 0.245 at 0.5, 0.565 at 0.75 and 1.0 at 1.0 over 200 trajectories; the closed form gives 0.07035955875120306 at 0.0 and 0.2672073032568797 at 0.5, and the curve is monotone.
 Reproduce: `cargo run --locked -q --release -- recordedshare --seed 7 --trajectories 200 --turns 120 --vocab 8 --redraw-prob 0.5 --boundary-share 0.05 --recorded-shares 0.0,0.25,0.5,0.75,1.0 --out results/1035-recordedshare.json`
+
+## Tool-mutation miss rate
+
+`agentreplay toolmiss` flips one byte of a tool-call argument or a tool result, or deletes one tool call with its result, in synthetic trajectories, leaving every model response byte-identical, and reports each detector's miss rate.
+In `results/1068-toolmiss.json` the replay walk misses 1.0 of 200 trajectories for each of the three mutations, the presence assertions miss 1.0 of argument and result changes and 0.0 of deleted calls, and the trajectory hash misses 0.0 of all three; no detector flags any of 200 unchanged copies (0.0).
+Reproduce: `cargo run --locked -q --release -- toolmiss --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --out results/1068-toolmiss.json`

@@ -1,0 +1,62 @@
+{
+  "call_share": 0.6,
+  "false_alarm_rate": {
+    "presence_assertion": 0.0,
+    "replay_walk": 0.0,
+    "trajectory_hash": 0.0
+  },
+  "miss_rate": {
+    "presence_assertion": {
+      "arg_change": 1.0,
+      "deleted_call": 0.0,
+      "result_change": 1.0
+    },
+    "replay_walk": {
+      "arg_change": 1.0,
+      "deleted_call": 1.0,
+      "result_change": 1.0
+    },
+    "trajectory_hash": {
+      "arg_change": 0.0,
+      "deleted_call": 0.0,
+      "result_change": 0.0
+    }
+  },
+  "missed": {
+    "presence_assertion": [
+      200,
+      200,
+      0
+    ],
+    "replay_walk": [
+      200,
+      200,
+      200
+    ],
+    "trajectory_hash": [
+      0,
+      0,
+      0
+    ]
+  },
+  "per_kind_trajectories": 200,
+  "provenance": {
+    "command": "agentreplay toolmiss --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --out results/1068-toolmiss.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T01:39:49Z",
+    "wall_s": 0.961177063
+  },
+  "seed": 7,
+  "trajectories": 200,
+  "turns": 120,
+  "unchanged_copies": 200
+}

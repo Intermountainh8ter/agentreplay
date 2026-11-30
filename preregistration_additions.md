@@ -77,3 +77,11 @@ Hypothesis: over 200 seeded 120-turn synthetic trajectories (seed 7), vocabulary
 Metric: `/replay/exact_match_at_half_recorded`. Expected: about 0.27 (range 0.20-0.34), monotone non-increasing as recorded share falls, 1.0 at recorded share 1.0.
 
 Falsifier: a non-monotone curve, exact match below 1.0 at recorded share 1.0, exact match at recorded share 0.5 outside 0.20 to 0.34, or exact match at recorded share 0.0 outside 0.03 to 0.12.
+
+## 2026-11-30T01:39:41Z toolmiss proposal:1d72c4b5d5725d5a1f2150fd56728abf5d660d1270da863174753066567a6d3a
+
+Hypothesis: over 200 seeded 120-turn synthetic trajectories per mutation kind (seed 7, call share 0.6), for three mutations that leave every LlmResponse byte-identical (flip one byte of a ToolCall argument, flip one byte of a ToolResult, delete one ToolCall with its ToolResult), the replay walk misses 1.0 of all three kinds, the tool-call-presence assertion check misses 1.0 of argument and result changes but 0.0 of deleted calls, and the trajectory hash misses 0.0 of all three; all three detectors flag 0.0 of 200 unmutated copies.
+
+Metric: `/miss_rate/replay_walk/arg_change`. Expected: 1.0 (range 1.0-1.0); presence assertion misses 1.0 on argument and result changes and 0.0 on deleted calls; hash misses 0.0 everywhere.
+
+Falsifier: replay-walk miss rate below 1.0 on any of the three mutation kinds, presence-assertion miss rate on deleted calls above 0.0, trajectory-hash miss rate above 0.0 on any kind, or any detector flagging an unmutated copy.
