@@ -144,3 +144,9 @@ depth 116. The restored replay diverges in 0.0 at every depth, and two unrestore
 agree with each other in 1.0. The pre-registered closed form (0.5912771074244687 at depth 100) compared
 the replay with the record, not with an independent live stream; the post-hoc two-stream form gives 0.831943667270618.
 Reproduce: `cargo run --locked -q --release -- streamrestore --seed 7 --trajectories 200 --turns 120 --redraw-prob 0.05 --vocab 8 --depths 0,20,60,100,116,120 --out results/1084-streamrestore.json`
+
+## Aggregate agreement floor
+
+`agentreplay aggshare` flips one response byte in a seeded share of synthetic trajectories and compares corpus-level step agreement, per-trajectory exact match and chained-hash detection.
+In `results/1095-aggshare.json` at perturbed share 0.1 of 200 trajectories, step agreement is 0.9991666666666666 and exact match 0.9, a gap of 0.09916666666666663; the chained hash flags 20 of 20 perturbed trajectories with a false-alarm rate of 0.0.
+Reproduce: `cargo run --locked -q --release -- aggshare --seed 7 --trajectories 200 --turns 120 --shares 0.0,0.01,0.05,0.1,0.25 --out results/1095-aggshare.json`

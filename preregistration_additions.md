@@ -93,3 +93,11 @@ Hypothesis: over 200 seeded 120-turn synthetic trajectories (seed 7, vocabulary 
 Metric: `/divergence/rate_without_restore_depth_100`. Expected: about 0.59 (range 0.48-0.70); monotone increase as injection depth falls; 0.0 with restore at every depth.
 
 Falsifier: a non-monotone curve over depth, a nonzero divergence with stream restore at any depth, or rate_without_restore_depth_100 outside 0.48 to 0.70.
+
+## 2026-11-30T03:52:36Z aggshare proposal:6ca9d107824d1749dafad7439400948856186ad4dd7075da6426679f20486102
+
+Hypothesis: with one response byte flipped in a seeded 10% share of 200 synthetic 120-turn trajectories (seed 7, call share fixed at 0.6), per-step comparison without early stop gives corpus-level step agreement of at least 0.995 while per-trajectory exact match falls to about 0.90, so step agreement minus exact match lies in 0.08 to 0.12, and the chained trajectory hash flags exactly the perturbed trajectories (detection 1.0, false alarms 0.0 on unperturbed ones).
+
+Metric: `/gap/share_0.1/step_agreement_minus_exact_match`. Expected: about 0.10 (range 0.08-0.12); step agreement at least 0.995.
+
+Falsifier: a gap outside 0.08 to 0.12 at share 0.1, step agreement below 0.995, or hash detection differing from the exact perturbed set.

@@ -1,0 +1,69 @@
+{
+  "call_share": 0.6,
+  "gap": {
+    "share_0": {
+      "exact_match": 1.0,
+      "hash_detection": 1.0,
+      "hash_false_alarm": 0.0,
+      "hash_flagged": 0,
+      "perturbed_trajectories": 0,
+      "step_agreement": 1.0,
+      "step_agreement_minus_exact_match": 0.0
+    },
+    "share_0.01": {
+      "exact_match": 0.99,
+      "hash_detection": 1.0,
+      "hash_false_alarm": 0.0,
+      "hash_flagged": 2,
+      "perturbed_trajectories": 2,
+      "step_agreement": 0.9999166666666667,
+      "step_agreement_minus_exact_match": 0.009916666666666685
+    },
+    "share_0.05": {
+      "exact_match": 0.95,
+      "hash_detection": 1.0,
+      "hash_false_alarm": 0.0,
+      "hash_flagged": 10,
+      "perturbed_trajectories": 10,
+      "step_agreement": 0.9995833333333334,
+      "step_agreement_minus_exact_match": 0.049583333333333424
+    },
+    "share_0.1": {
+      "exact_match": 0.9,
+      "hash_detection": 1.0,
+      "hash_false_alarm": 0.0,
+      "hash_flagged": 20,
+      "perturbed_trajectories": 20,
+      "step_agreement": 0.9991666666666666,
+      "step_agreement_minus_exact_match": 0.09916666666666663
+    },
+    "share_0.25": {
+      "exact_match": 0.75,
+      "hash_detection": 1.0,
+      "hash_false_alarm": 0.0,
+      "hash_flagged": 50,
+      "perturbed_trajectories": 50,
+      "step_agreement": 0.9979166666666667,
+      "step_agreement_minus_exact_match": 0.24791666666666667
+    }
+  },
+  "provenance": {
+    "command": "agentreplay aggshare --seed 7 --trajectories 200 --turns 120 --shares 0,0.01,0.05,0.1,0.25 --out results/1095-aggshare.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T03:52:45Z",
+    "wall_s": 0.711238689
+  },
+  "responses_per_trajectory": 120,
+  "seed": 7,
+  "trajectories": 200,
+  "turns": 120
+}
