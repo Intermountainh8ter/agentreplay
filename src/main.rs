@@ -174,6 +174,24 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Share of byte-exact alarms caused only by noise edits, against a
+    /// tiered rule that masks the noise field.
+    Noisealarm {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        trajectories: usize,
+        #[arg(long)]
+        turns: usize,
+        #[arg(long)]
+        noise_share: f64,
+        #[arg(long)]
+        signal_share: f64,
+        #[arg(long)]
+        mask_overlap: f64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Flip one response byte in a seeded share of trajectories and compare
     /// step agreement, exact match and chained-hash detection.
     Aggshare {
@@ -559,6 +577,24 @@ fn main() -> anyhow::Result<()> {
                 "hardware": "cpu",
                 "wall_s": t0.elapsed().as_secs_f64(),
                 "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
+            });
+            std::fs::write(&out, serde_json::to_vec_pretty(&v)?)?;
+            println!("wrote {}", out.display());
+        }
+        Cmd::Noisealarm { seed, trajectories, turns, noise_share, signal_share, mask_overlap, out } => {
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let t0 = std::time::Instant::now();
+            let r = agentreplay::noisealarm::run(seed, trajectories, turns, 0.6, noise_share, signal_share, mask_overlap);
+            let mut v = serde_json::to_value(&r)?;
+            v["provenance"] = serde_json::json!({
+                "started_at": iso(started),
+                "seeds": [seed],
+                "command": format!("agentreplay noisealarm --seed {seed} --trajectories {trajectories} --turns {turns} --noise-share {noise_share} --signal-share {signal_share} --mask-overlap {mask_overlap} --out {}", out.display()),
+                "hardware": "cpu",
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded generator in src/chance.rs", "license": "MIT"}],
             });
             std::fs::write(&out, serde_json::to_vec_pretty(&v)?)?;
             println!("wrote {}", out.display());

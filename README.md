@@ -150,3 +150,9 @@ Reproduce: `cargo run --locked -q --release -- streamrestore --seed 7 --trajecto
 `agentreplay aggshare` flips one response byte in a seeded share of synthetic trajectories and compares corpus-level step agreement, per-trajectory exact match and chained-hash detection.
 In `results/1095-aggshare.json` at perturbed share 0.1 of 200 trajectories, step agreement is 0.9991666666666666 and exact match 0.9, a gap of 0.09916666666666663; the chained hash flags 20 of 20 perturbed trajectories with a false-alarm rate of 0.0.
 Reproduce: `cargo run --locked -q --release -- aggshare --seed 7 --trajectories 200 --turns 120 --shares 0.0,0.01,0.05,0.1,0.25 --out results/1095-aggshare.json`
+
+## Noise-alarm floor
+
+`agentreplay noisealarm` applies seeded noise edits (a byte in a response's noise field) and signal edits (a tool argument or result byte) to synthetic trajectories, and compares a byte-exact rule with a tiered rule that masks the noise field.
+In `results/1100-noisealarm.json` the byte-exact rule raises 88 alarms in 200 trajectories, of which 75 (0.8522727272727273) are noise-only, with 0 alarms on unedited trajectories and 0 missed edits. The tiered rule raises 13 alarms on 13 signal-edited trajectories (signal miss rate 0.0). The share is inside the pre-registered range 0.70 to 0.86 but above the closed form about 0.78, because the drawn shares were 75 noise-only and 13 signal trajectories.
+Reproduce: `cargo run --locked -q --release -- noisealarm --seed 7 --trajectories 200 --turns 120 --noise-share 0.4 --signal-share 0.1 --mask-overlap 0.1 --out results/1100-noisealarm.json`

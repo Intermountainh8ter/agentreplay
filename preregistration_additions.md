@@ -101,3 +101,11 @@ Hypothesis: with one response byte flipped in a seeded 10% share of 200 syntheti
 Metric: `/gap/share_0.1/step_agreement_minus_exact_match`. Expected: about 0.10 (range 0.08-0.12); step agreement at least 0.995.
 
 Falsifier: a gap outside 0.08 to 0.12 at share 0.1, step agreement below 0.995, or hash detection differing from the exact perturbed set.
+
+## 2026-11-30T04:17:56Z noisealarm proposal:526119973cd90ebe44bb7de3f4bf4030c3ea617f2bce4a746d27069d97b3c14f
+
+Hypothesis: with a noise edit (timestamp, id or header-order byte in a response) drawn independently in 0.4 of 200 synthetic 120-turn trajectories (seed 7) and a signal edit (tool argument or result byte) in 0.1, the byte-exact rule alarms on every edited trajectory, so the share of its alarms that are noise-only is the closed form 0.36/0.46 (about 0.78); a tiered rule that masks the noise fields raises no alarm on noise-only trajectories and misses only the signal edits that land inside a masked field (drawn at probability 0.1).
+
+Metric: `/alarm/byte_exact_noise_only_share`. Expected: about 0.78 (range 0.70-0.86).
+
+Falsifier: a byte_exact_noise_only_share outside 0.70 to 0.86, or a byte-exact rule that fails to alarm on any trajectory with a noise or signal edit.

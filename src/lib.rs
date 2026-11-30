@@ -15,6 +15,7 @@ pub mod driftscore;
 pub mod emptyfloor;
 pub mod hashdetect;
 pub mod http;
+pub mod noisealarm;
 pub mod ordersweep;
 pub mod perturb;
 pub mod recordedshare;
