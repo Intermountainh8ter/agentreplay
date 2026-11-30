@@ -85,3 +85,11 @@ Hypothesis: over 200 seeded 120-turn synthetic trajectories per mutation kind (s
 Metric: `/miss_rate/replay_walk/arg_change`. Expected: 1.0 (range 1.0-1.0); presence assertion misses 1.0 on argument and result changes and 0.0 on deleted calls; hash misses 0.0 everywhere.
 
 Falsifier: replay-walk miss rate below 1.0 on any of the three mutation kinds, presence-assertion miss rate on deleted calls above 0.0, trajectory-hash miss rate above 0.0 on any kind, or any detector flagging an unmutated copy.
+
+## 2026-11-30T02:52:30Z streamrestore proposal:2f71452e596a657af5ed8ea3b38cb7bbfccf6c6ae8baaa1ea3244c334725eb18
+
+Hypothesis: over 200 seeded 120-turn synthetic trajectories (seed 7, vocabulary 8), where after an injected replacement at turn d the live continuation re-draws each remaining response with probability 0.05, a replay that does not restore the random-stream position has a trajectory hash differing from the live continuation in a share between 0.48 and 0.70 at d=100 (closed form about 0.59), rising monotonically as d falls (above 0.90 at d=60), while replay with the stream position restored differs in 0.0 of 200 at every d, and two unrestored replays agree with each other far more often than with live.
+
+Metric: `/divergence/rate_without_restore_depth_100`. Expected: about 0.59 (range 0.48-0.70); monotone increase as injection depth falls; 0.0 with restore at every depth.
+
+Falsifier: a non-monotone curve over depth, a nonzero divergence with stream restore at any depth, or rate_without_restore_depth_100 outside 0.48 to 0.70.

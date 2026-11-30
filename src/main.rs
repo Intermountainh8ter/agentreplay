@@ -212,6 +212,24 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Sweep injection depth and report replay divergence with and without
+    /// restoring the random-stream position.
+    Streamrestore {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        trajectories: usize,
+        #[arg(long)]
+        turns: usize,
+        #[arg(long)]
+        redraw_prob: f64,
+        #[arg(long)]
+        vocab: usize,
+        #[arg(long, value_delimiter = ',')]
+        depths: Vec<usize>,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     Ordersweep {
         #[arg(long)]
         seed: u64,
@@ -395,6 +413,25 @@ fn main() -> anyhow::Result<()> {
                 "started_at": iso(started),
                 "seeds": [seed],
                 "command": format!("agentreplay recordedshare --seed {seed} --trajectories {trajectories} --turns {turns} --vocab {vocab} --redraw-prob {redraw_prob} --boundary-share {boundary_share} --recorded-shares {} --out {}", shares_s.join(","), out.display()),
+                "hardware": "cpu",
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
+            });
+            std::fs::write(&out, serde_json::to_vec_pretty(&v)?)?;
+            println!("wrote {}", out.display());
+        }
+        Cmd::Streamrestore { seed, trajectories, turns, redraw_prob, vocab, depths, out } => {
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let t0 = std::time::Instant::now();
+            let r = agentreplay::streamrestore::run(seed, trajectories, turns, redraw_prob, vocab, &depths);
+            let mut v = serde_json::to_value(&r)?;
+            let depths_s: Vec<String> = depths.iter().map(|c| c.to_string()).collect();
+            v["provenance"] = serde_json::json!({
+                "started_at": iso(started),
+                "seeds": [seed],
+                "command": format!("agentreplay streamrestore --seed {seed} --trajectories {trajectories} --turns {turns} --redraw-prob {redraw_prob} --vocab {vocab} --depths {} --out {}", depths_s.join(","), out.display()),
                 "hardware": "cpu",
                 "wall_s": t0.elapsed().as_secs_f64(),
                 "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],

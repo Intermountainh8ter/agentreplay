@@ -1,0 +1,102 @@
+{
+  "bootstrap_resamples": 1000,
+  "divergence": {
+    "max_rate_with_restore": 0.0,
+    "monotone_increasing_as_depth_falls": true,
+    "rate_without_restore_depth_100": 0.795,
+    "rows": [
+      {
+        "ci95_without_restore": {
+          "hi": 1.0,
+          "lo": 1.0
+        },
+        "closed_form_two_stream_posthoc": 0.9999774716547225,
+        "closed_form_without_restore": 0.9953379837883255,
+        "depth": 0,
+        "rate_with_restore": 0.0,
+        "rate_without_restore": 1.0,
+        "unrestored_pair_agreement": 1.0
+      },
+      {
+        "ci95_without_restore": {
+          "hi": 1.0,
+          "lo": 1.0
+        },
+        "closed_form_two_stream_posthoc": 0.999865947656291,
+        "closed_form_without_restore": 0.9885936993098253,
+        "depth": 20,
+        "rate_with_restore": 0.0,
+        "rate_without_restore": 1.0,
+        "unrestored_pair_agreement": 1.0
+      },
+      {
+        "ci95_without_restore": {
+          "hi": 1.0,
+          "lo": 0.97
+        },
+        "closed_form_two_stream_posthoc": 0.9952535965955773,
+        "closed_form_without_restore": 0.9317210412229765,
+        "depth": 60,
+        "rate_with_restore": 0.0,
+        "rate_without_restore": 0.99,
+        "unrestored_pair_agreement": 1.0
+      },
+      {
+        "ci95_without_restore": {
+          "hi": 0.85,
+          "lo": 0.74
+        },
+        "closed_form_two_stream_posthoc": 0.831943667270618,
+        "closed_form_without_restore": 0.5912771074244687,
+        "depth": 100,
+        "rate_with_restore": 0.0,
+        "rate_without_restore": 0.795,
+        "unrestored_pair_agreement": 1.0
+      },
+      {
+        "ci95_without_restore": {
+          "hi": 0.31,
+          "lo": 0.19
+        },
+        "closed_form_two_stream_posthoc": 0.300011385018911,
+        "closed_form_without_restore": 0.16384692230224585,
+        "depth": 116,
+        "rate_with_restore": 0.0,
+        "rate_without_restore": 0.25,
+        "unrestored_pair_agreement": 1.0
+      },
+      {
+        "ci95_without_restore": {
+          "hi": 0.0,
+          "lo": 0.0
+        },
+        "closed_form_two_stream_posthoc": 0.0,
+        "closed_form_without_restore": 0.0,
+        "depth": 120,
+        "rate_with_restore": 0.0,
+        "rate_without_restore": 0.0,
+        "unrestored_pair_agreement": 1.0
+      }
+    ]
+  },
+  "provenance": {
+    "command": "agentreplay streamrestore --seed 7 --trajectories 200 --turns 120 --redraw-prob 0.05 --vocab 8 --depths 0,20,60,100,116,120 --out results/1084-streamrestore.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T02:52:59Z",
+    "wall_s": 1.372402865
+  },
+  "redraw_prob": 0.05,
+  "seed": 7,
+  "trajectories": 200,
+  "turns": 120,
+  "vocab": 8
+}

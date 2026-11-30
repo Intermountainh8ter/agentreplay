@@ -132,3 +132,15 @@ Reproduce: `cargo run --locked -q --release -- recordedshare --seed 7 --trajecto
 `agentreplay toolmiss` flips one byte of a tool-call argument or a tool result, or deletes one tool call with its result, in synthetic trajectories, leaving every model response byte-identical, and reports each detector's miss rate.
 In `results/1068-toolmiss.json` the replay walk misses 1.0 of 200 trajectories for each of the three mutations, the presence assertions miss 1.0 of argument and result changes and 0.0 of deleted calls, and the trajectory hash misses 0.0 of all three; no detector flags any of 200 unchanged copies (0.0).
 Reproduce: `cargo run --locked -q --release -- toolmiss --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --out results/1068-toolmiss.json`
+
+## Stream-restore floor
+
+`agentreplay streamrestore` sweeps the injection depth and compares the chained
+trajectory hash of a replay with the live continuation, with and without
+restoring the random-stream position. In `results/1084-streamrestore.json` the
+unrestored replay diverges in 0.795 of 200 trajectories at depth 100 (pre-registered
+range 0.48 to 0.70, so the hypothesis is refuted), 0.99 at depth 60 and 0.25 at
+depth 116. The restored replay diverges in 0.0 at every depth, and two unrestored replays
+agree with each other in 1.0. The pre-registered closed form (0.5912771074244687 at depth 100) compared
+the replay with the record, not with an independent live stream; the post-hoc two-stream form gives 0.831943667270618.
+Reproduce: `cargo run --locked -q --release -- streamrestore --seed 7 --trajectories 200 --turns 120 --redraw-prob 0.05 --vocab 8 --depths 0,20,60,100,116,120 --out results/1084-streamrestore.json`
