@@ -1,0 +1,45 @@
+{
+  "call_share": 0.6,
+  "closed_form": {
+    "0": 1.0,
+    "100": 0.9999979103821344,
+    "114": 0.980229390336,
+    "116": 0.92688384,
+    "118": 0.7296,
+    "120": 0.0
+  },
+  "cuts": [
+    0,
+    100,
+    114,
+    116,
+    118,
+    120
+  ],
+  "provenance": {
+    "command": "agentreplay shuffledtrace --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --cuts 0,100,114,116,118,120 --out results/1530-shuffledtrace.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T07:02:42Z",
+    "wall_s": 0.007544054
+  },
+  "seed": 7,
+  "shuffled_divergence_share": {
+    "0": 1.0,
+    "100": 1.0,
+    "114": 0.985,
+    "116": 0.92,
+    "118": 0.735,
+    "120": 0.0
+  },
+  "trajectories": 200,
+  "turns": 120
+}

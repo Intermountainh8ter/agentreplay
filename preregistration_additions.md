@@ -109,3 +109,11 @@ Hypothesis: with a noise edit (timestamp, id or header-order byte in a response)
 Metric: `/alarm/byte_exact_noise_only_share`. Expected: about 0.78 (range 0.70-0.86).
 
 Falsifier: a byte_exact_noise_only_share outside 0.70 to 0.86, or a byte-exact rule that fails to alarm on any trajectory with a noise or signal edit.
+
+## 2026-12-02T07:02:30Z shuffledtrace proposal:4c1d05d69f9bb107a9193dd2401addfcbe7cde9efedf851fd4cb7628a226a945
+
+Hypothesis: with call share 0.6 and independent turns, a caller that serves the tail of each synthetic trajectory (200 trajectories, 120 turns, seed 7) from the next trajectory's recorded responses mismatches each tail turn with probability 2*0.6*0.4 = 0.48, so the share of trajectories that diverge is about 1 - 0.52^L for tail length L; at cut 118 (L=2) it falls in 0.62 to 0.82 (closed form 0.7296). The shuffled row differs measurably from the 0.5 random stub row at cut 116 or 118.
+
+Metric: `/shuffled_divergence_share/118`. Expected: about 0.73 (range 0.62-0.82).
+
+Falsifier: the shuffled-trace divergence share at cut 118 falls outside 0.62 to 0.82, so tail turns are not independent Bernoulli draws at call share 0.6.

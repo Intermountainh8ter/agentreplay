@@ -88,6 +88,21 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Cut-point replay with the tail served from another trajectory's record.
+    Shuffledtrace {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        trajectories: usize,
+        #[arg(long)]
+        turns: usize,
+        #[arg(long)]
+        call_share: f64,
+        #[arg(long, value_delimiter = ',')]
+        cuts: Vec<usize>,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Score a uniform random caller's run-to-run consistency against closed
     /// forms.
     Consistency {
@@ -371,6 +386,25 @@ fn main() -> anyhow::Result<()> {
                 "started_at": iso(started),
                 "seeds": [seed],
                 "command": format!("agentreplay cutpoint --seed {seed} --trajectories {trajectories} --turns {turns} --call-share {call_share} --cuts {} --out {}", cuts_s.join(","), out.display()),
+                "hardware": "cpu",
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
+            });
+            std::fs::write(&out, serde_json::to_vec_pretty(&v)?)?;
+            println!("wrote {}", out.display());
+        }
+        Cmd::Shuffledtrace { seed, trajectories, turns, call_share, cuts, out } => {
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let t0 = std::time::Instant::now();
+            let r = agentreplay::shuffledtrace::run(seed, trajectories, turns, call_share, &cuts);
+            let mut v = serde_json::to_value(&r)?;
+            let cuts_s: Vec<String> = cuts.iter().map(|c| c.to_string()).collect();
+            v["provenance"] = serde_json::json!({
+                "started_at": iso(started),
+                "seeds": [seed],
+                "command": format!("agentreplay shuffledtrace --seed {seed} --trajectories {trajectories} --turns {turns} --call-share {call_share} --cuts {} --out {}", cuts_s.join(","), out.display()),
                 "hardware": "cpu",
                 "wall_s": t0.elapsed().as_secs_f64(),
                 "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],

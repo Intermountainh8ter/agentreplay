@@ -156,3 +156,9 @@ Reproduce: `cargo run --locked -q --release -- aggshare --seed 7 --trajectories 
 `agentreplay noisealarm` applies seeded noise edits (a byte in a response's noise field) and signal edits (a tool argument or result byte) to synthetic trajectories, and compares a byte-exact rule with a tiered rule that masks the noise field.
 In `results/1100-noisealarm.json` the byte-exact rule raises 88 alarms in 200 trajectories, of which 75 (0.8522727272727273) are noise-only, with 0 alarms on unedited trajectories and 0 missed edits. The tiered rule raises 13 alarms on 13 signal-edited trajectories (signal miss rate 0.0). The share is inside the pre-registered range 0.70 to 0.86 but above the closed form about 0.78, because the drawn shares were 75 noise-only and 13 signal trajectories.
 Reproduce: `cargo run --locked -q --release -- noisealarm --seed 7 --trajectories 200 --turns 120 --noise-share 0.4 --signal-share 0.1 --mask-overlap 0.1 --out results/1100-noisealarm.json`
+
+## Shuffled-trace floor
+
+`agentreplay shuffledtrace` serves the first k turns from the record and the tail from the next trajectory's recorded responses, which matches the call share unlike the 0.5 random stub.
+In `results/1530-shuffledtrace.json` the shuffled-trace tail diverges in 0.735 of 200 trajectories at cut 118, 0.92 at cut 116 and 0.985 at cut 114; the closed form at cut 118 is 0.7296.
+Reproduce: `cargo run --locked -q --release -- shuffledtrace --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --cuts 0,100,114,116,118,120 --out results/1530-shuffledtrace.json`
