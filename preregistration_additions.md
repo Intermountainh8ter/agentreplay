@@ -117,3 +117,11 @@ Hypothesis: with call share 0.6 and independent turns, a caller that serves the 
 Metric: `/shuffled_divergence_share/118`. Expected: about 0.73 (range 0.62-0.82).
 
 Falsifier: the shuffled-trace divergence share at cut 118 falls outside 0.62 to 0.82, so tail turns are not independent Bernoulli draws at call share 0.6.
+
+## 2026-12-02T08:21:11Z matchersweep proposal:504aa85d95921f14ed6c29f291ec35dee75faef6ab68caa08f17dac285f7458c
+
+Hypothesis: over 200 synthetic 120-turn trajectories (seed 7, call share 0.6), each given exactly one mutation drawn uniformly from {reorder of two adjacent calls with different tools, argument drift on one call, one extra call}, strict matching flags 1.0 of trajectories, unordered matching with arguments flags about 2/3 (it misses reorders), and name-multiset matching flags about 1/3 (it catches only the extra call).
+
+Metric: `/flagged_fraction_by_matcher/unordered_args`. Expected: about 0.667 (range 0.57-0.77); strict 1.0; name_multiset about 0.333.
+
+Falsifier: unordered_args outside 0.57 to 0.77, strict below 1.0, or name_multiset outside 0.23 to 0.43.

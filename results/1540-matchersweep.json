@@ -1,0 +1,37 @@
+{
+  "call_share": 0.6,
+  "closed_form": {
+    "name_multiset": 0.3333333333333333,
+    "strict": 1.0,
+    "unordered_args": 0.6666666666666666
+  },
+  "flagged_fraction_by_matcher": {
+    "name_multiset": 0.325,
+    "strict": 1.0,
+    "unordered_args": 0.66
+  },
+  "mutation_counts": {
+    "arg_drift": 67,
+    "extra_call": 65,
+    "reorder": 68
+  },
+  "provenance": {
+    "command": "agentreplay matchersweep --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --out results/1540-matchersweep.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T08:22:32Z",
+    "wall_s": 0.014771878
+  },
+  "seed": 7,
+  "strict_minus_unordered": 0.33999999999999997,
+  "trajectories": 200,
+  "turns": 120
+}

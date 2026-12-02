@@ -162,3 +162,9 @@ Reproduce: `cargo run --locked -q --release -- noisealarm --seed 7 --trajectorie
 `agentreplay shuffledtrace` serves the first k turns from the record and the tail from the next trajectory's recorded responses, which matches the call share unlike the 0.5 random stub.
 In `results/1530-shuffledtrace.json` the shuffled-trace tail diverges in 0.735 of 200 trajectories at cut 118, 0.92 at cut 116 and 0.985 at cut 114; the closed form at cut 118 is 0.7296.
 Reproduce: `cargo run --locked -q --release -- shuffledtrace --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --cuts 0,100,114,116,118,120 --out results/1530-shuffledtrace.json`
+
+## Matcher sweep
+
+`agentreplay matchersweep` applies exactly one seeded mutation (adjacent reorder, argument drift or extra call, drawn uniformly) to each synthetic trajectory's tool-call sequence and reports the flagged fraction under three matchers.
+In `results/1540-matchersweep.json` strict matching flags 1.0 of 200 trajectories, unordered matching with arguments flags 0.66 and name-multiset matching flags 0.325 (closed forms 1.0, 0.6667 and 0.3333).
+Reproduce: `cargo run --locked -q --release -- matchersweep --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --out results/1540-matchersweep.json`

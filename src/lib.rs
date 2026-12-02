@@ -14,6 +14,7 @@ pub mod cutpoint;
 pub mod driftscore;
 pub mod emptyfloor;
 pub mod hashdetect;
+pub mod matchersweep;
 pub mod http;
 pub mod noisealarm;
 pub mod ordersweep;
