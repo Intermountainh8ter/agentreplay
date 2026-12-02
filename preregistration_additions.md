@@ -125,3 +125,11 @@ Hypothesis: over 200 synthetic 120-turn trajectories (seed 7, call share 0.6), e
 Metric: `/flagged_fraction_by_matcher/unordered_args`. Expected: about 0.667 (range 0.57-0.77); strict 1.0; name_multiset about 0.333.
 
 Falsifier: unordered_args outside 0.57 to 0.77, strict below 1.0, or name_multiset outside 0.23 to 0.43.
+
+## 2026-12-02T14:02:32Z repeatreplay proposal:a92ffbd6a6c6ceb4fde31eda4a071942c49c7f7eabc52d73f8021dea05defc82
+
+Hypothesis: over 200 seeded synthetic trajectories of 120 turns (seed 7), 20 replays each against the recorded endpoint are byte-identical to the record in every trajectory (share 1.0), while a stub that re-draws each response with probability 0.001 (vocabulary 8, one value equal to the record) keeps all 20 replays identical in a share of at most 0.2 (closed form (1-0.001*7/8)^(120*20)).
+
+Metric: `/replay/byte_identical_share`. Expected: 1.0 for the recorded endpoint; the re-drawing stub share (`/replay/redraw_stub_byte_identical_share`) at most 0.2.
+
+Falsifier: any trajectory whose 20 recorded-endpoint replays are not all byte-identical (share below 1.0), or a re-drawing stub share above 0.2.

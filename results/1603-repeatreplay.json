@@ -1,0 +1,29 @@
+{
+  "provenance": {
+    "command": "agentreplay repeatreplay --seed 7 --trajectories 200 --turns 120 --repeats 20 --redraw-prob 0.001 --vocab 8 --out results/1603-repeatreplay.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T14:02:52Z",
+    "wall_s": 2.188734974
+  },
+  "redraw_prob": 0.001,
+  "repeats": 20,
+  "replay": {
+    "byte_identical_share": 1.0,
+    "model_calls": 0,
+    "redraw_stub_byte_identical_share": 0.095,
+    "redraw_stub_closed_form": 0.1223439074647696
+  },
+  "seed": 7,
+  "trajectories": 200,
+  "turns": 120,
+  "vocab": 8
+}

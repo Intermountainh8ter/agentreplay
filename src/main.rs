@@ -116,6 +116,23 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Replay each synthetic trajectory repeatedly and report byte-identical share.
+    Repeatreplay {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        trajectories: usize,
+        #[arg(long)]
+        turns: usize,
+        #[arg(long)]
+        repeats: usize,
+        #[arg(long)]
+        redraw_prob: f64,
+        #[arg(long)]
+        vocab: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Score a uniform random caller's run-to-run consistency against closed
     /// forms.
     Consistency {
@@ -436,6 +453,24 @@ fn main() -> anyhow::Result<()> {
                 "started_at": iso(started),
                 "seeds": [seed],
                 "command": format!("agentreplay shuffledtrace --seed {seed} --trajectories {trajectories} --turns {turns} --call-share {call_share} --cuts {} --out {}", cuts_s.join(","), out.display()),
+                "hardware": "cpu",
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
+            });
+            std::fs::write(&out, serde_json::to_vec_pretty(&v)?)?;
+            println!("wrote {}", out.display());
+        }
+        Cmd::Repeatreplay { seed, trajectories, turns, repeats, redraw_prob, vocab, out } => {
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let t0 = std::time::Instant::now();
+            let r = agentreplay::repeatreplay::run(seed, trajectories, turns, repeats, redraw_prob, vocab);
+            let mut v = serde_json::to_value(&r)?;
+            v["provenance"] = serde_json::json!({
+                "started_at": iso(started),
+                "seeds": [seed],
+                "command": format!("agentreplay repeatreplay --seed {seed} --trajectories {trajectories} --turns {turns} --repeats {repeats} --redraw-prob {redraw_prob} --vocab {vocab} --out {}", out.display()),
                 "hardware": "cpu",
                 "wall_s": t0.elapsed().as_secs_f64(),
                 "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],

@@ -20,6 +20,7 @@ pub mod noisealarm;
 pub mod ordersweep;
 pub mod perturb;
 pub mod recordedshare;
+pub mod repeatreplay;
 pub mod shuffledtrace;
 pub mod streamrestore;
 pub mod toolmiss;
