@@ -20,6 +20,7 @@ pub mod http;
 pub mod levelflag;
 pub mod noisealarm;
 pub mod omission;
+pub mod oracledisagree;
 pub mod ordersweep;
 pub mod perturb;
 pub mod recordedshare;

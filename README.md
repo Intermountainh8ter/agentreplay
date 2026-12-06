@@ -204,3 +204,9 @@ Reproduce: `cargo run --locked -q --release -- omission --seed 7 --trajectories 
 `agentreplay stopmode` plants one divergence per synthetic trajectory (reordered responses, changed tool arguments, or a text-only change) and compares a strict-stop verdict (first differing step) with a report-all verdict (every differing step). A second downstream divergence is induced with probability 0.5 for reorder and argument plants.
 In `results/2063-stopmode.json` over 200 trajectories the two modes disagree on whether the run diverged in 0.0 and on the reported divergence set in 0.45 (closed form 0.3333333333333333). A swap of two responses changes two positions by itself, so the reorder plants disagree in 1.0 of 64, argument plants in 0.38235294117647056 of 68 and text-only plants in 0.0 of 68.
 Reproduce: `cargo run --locked -q --release -- stopmode --seed 7 --trajectories 200 --turns 120 --cascade-prob 0.5 --out results/2063-stopmode.json`
+
+## Oracle disagreement
+
+`agentreplay oracledisagree` plants one hidden-state difference per synthetic trajectory (an RNG-seed change that alters no response and no state write, a corrupted state write with byte-identical responses, or a changed response byte) and compares an output-only oracle with a state-aware oracle (responses plus final state digest).
+In `results/2064-oracledisagree.json` over 200 trajectories the output-only oracle flags 73 and the state-aware oracle 138; the two verdicts disagree in 0.325 (closed form 0.3333333333333333), the no-difference control disagrees in 0.0, and the output-only oracle never flags a trajectory the state-aware oracle misses (0 of 200).
+Reproduce: `cargo run --locked -q --release -- oracledisagree --seed 7 --trajectories 200 --turns 120 --out results/2064-oracledisagree.json`

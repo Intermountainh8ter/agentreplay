@@ -175,3 +175,11 @@ Metric: `/verdicts/strict_vs_report_disagreement_rate`. Expected: at least 0.30 
 Falsifier: a disagreement rate below 0.25 or above 0.45 over 200 trajectories at seed 7, or any trajectory where the two modes disagree on whether the run diverged.
 
 Result note (stopmode): observed 0.45, at the upper edge of the falsifier bound and above the closed form 0.3333 because a reorder swap changes two steps without any cascade; the closed form did not account for that.
+
+## 2026-12-06T07:39:43Z oracledisagree proposal:7ea1908704d01fcd32779fc6ae819babef36dd261a8ff7f03a52c53178eff4d3
+
+Hypothesis: over 200 synthetic 120-turn trajectories (seed 7), each given one planted hidden-state difference drawn uniformly from {RNG-seed change that alters no response and no state write, corrupted state write with byte-identical responses, changed response byte}, an output-only oracle reports a divergence in about 1/3 of trajectories (only the changed response) and a state-aware oracle (output plus final state) in about 2/3, so the two verdicts disagree in about 1/3. The no-difference control disagrees in 0.0 and the state-aware oracle never reports fewer divergences than the output-only oracle.
+
+Metric: `/verdicts/output_vs_state_oracle_disagreement_rate`. Expected: about 0.333 (range 0.27-0.40); control 0.0.
+
+Falsifier: a disagreement rate outside 0.27 to 0.40 over 200 trajectories at seed 7, a nonzero control disagreement, or any trajectory where the output-only oracle diverges and the state-aware oracle does not.

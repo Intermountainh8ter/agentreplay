@@ -1,0 +1,50 @@
+{
+  "per_kind": {
+    "response_change": {
+      "disagreements": 0,
+      "output_only_flags": 73,
+      "state_aware_flags": 73,
+      "trajectories": 73
+    },
+    "seed_change": {
+      "disagreements": 0,
+      "output_only_flags": 0,
+      "state_aware_flags": 0,
+      "trajectories": 62
+    },
+    "state_corrupt": {
+      "disagreements": 65,
+      "output_only_flags": 0,
+      "state_aware_flags": 65,
+      "trajectories": 65
+    }
+  },
+  "provenance": {
+    "command": "agentreplay oracledisagree --seed 7 --trajectories 200 --turns 120 --out results/2064-oracledisagree.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T07:40:16Z",
+    "wall_s": 0.013832281
+  },
+  "seed": 7,
+  "turns": 120,
+  "verdicts": {
+    "closed_form": 0.3333333333333333,
+    "control_disagreement_rate": 0.0,
+    "control_disagreements": 0,
+    "output_diverges_state_does_not": 0,
+    "output_only_divergences": 73,
+    "output_vs_state_oracle_disagreement_rate": 0.325,
+    "output_vs_state_oracle_disagreements": 65,
+    "state_aware_divergences": 138,
+    "trajectories": 200
+  }
+}
