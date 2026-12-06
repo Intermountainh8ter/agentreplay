@@ -183,3 +183,11 @@ Hypothesis: over 200 synthetic 120-turn trajectories (seed 7), each given one pl
 Metric: `/verdicts/output_vs_state_oracle_disagreement_rate`. Expected: about 0.333 (range 0.27-0.40); control 0.0.
 
 Falsifier: a disagreement rate outside 0.27 to 0.40 over 200 trajectories at seed 7, a nonzero control disagreement, or any trajectory where the output-only oracle diverges and the state-aware oracle does not.
+
+## 2026-12-06T08:59:48Z stalematch proposal:5b0ba930ed78f8b029450350d54fd7f517d5cb6d1273b873fe135eb91862c21d
+
+Hypothesis: on synthetic trajectories where each tool call's arguments are edited with probability 0.2 and the forked run may also drop or insert calls, position matching returns a wrong recorded entry for at least 0.15 of served calls, while signature matching returns a wrong entry for under 0.02 of them. An always-first-entry row is reported as a degenerate baseline. Tool-call arguments carry a unique call id, so the signature rule cannot return a wrong entry by collision; a miss (no entry returned) is counted separately and is not a wrong entry.
+
+Metric: `/wrong_entry_rate/position/edit_rate_0.2`. Expected: at least 0.15 (range 0.15-1.0); signature rate below 0.02.
+
+Falsifier: position wrong-entry rate at edit rate 0.2 below 0.15, or signature rate at or above 0.02.

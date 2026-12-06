@@ -210,3 +210,9 @@ Reproduce: `cargo run --locked -q --release -- stopmode --seed 7 --trajectories 
 `agentreplay oracledisagree` plants one hidden-state difference per synthetic trajectory (an RNG-seed change that alters no response and no state write, a corrupted state write with byte-identical responses, or a changed response byte) and compares an output-only oracle with a state-aware oracle (responses plus final state digest).
 In `results/2064-oracledisagree.json` over 200 trajectories the output-only oracle flags 73 and the state-aware oracle 138; the two verdicts disagree in 0.325 (closed form 0.3333333333333333), the no-difference control disagrees in 0.0, and the output-only oracle never flags a trajectory the state-aware oracle misses (0 of 200).
 Reproduce: `cargo run --locked -q --release -- oracledisagree --seed 7 --trajectories 200 --turns 120 --out results/2064-oracledisagree.json`
+
+## Stale-entry floor (SIMULATED)
+
+`agentreplay stalematch` serves a forked run's tool calls from the recording by position or by argument signature, with drop probability 0.05 and insert probability 0.05, and reports the wrong-entry rate per rule and edit rate. A signature miss returns nothing and is counted separately; call arguments carry a unique id, so the signature rule cannot return a wrong entry by construction.
+In `results/2080-stalematch.json` at edit rate 0.2 position matching returns a wrong entry for 0.7872 of served calls (bootstrap 95% interval 0.7662 to 0.8073), signature matching for 0.0, and the always-first-entry row for 0.989; the signature rule misses 0.2455 of calls at that edit rate. Position matching is already wrong for 0.7029 of calls at edit rate 0, because the drops and inserts shift every later index.
+Reproduce: `cargo run --locked -q --release -- stalematch --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --edit-rates 0,0.05,0.1,0.2,0.4 --out results/2080-stalematch.json`

@@ -1,0 +1,129 @@
+{
+  "bootstrap_ci95": {
+    "always_first": {
+      "edit_rate_0": {
+        "hi": 0.9873856390352093,
+        "lo": 0.9864921030756443
+      },
+      "edit_rate_0.05": {
+        "hi": 0.9880519123806908,
+        "lo": 0.986888657648283
+      },
+      "edit_rate_0.1": {
+        "hi": 0.9891921851184703,
+        "lo": 0.9877360462685527
+      },
+      "edit_rate_0.2": {
+        "hi": 0.989867443958637,
+        "lo": 0.9882683863885839
+      },
+      "edit_rate_0.4": {
+        "hi": 0.9938557128063514,
+        "lo": 0.9919167009179339
+      }
+    },
+    "position": {
+      "edit_rate_0": {
+        "hi": 0.7363448275862069,
+        "lo": 0.6734353268428372
+      },
+      "edit_rate_0.05": {
+        "hi": 0.7700604561692773,
+        "lo": 0.7140594877444231
+      },
+      "edit_rate_0.1": {
+        "hi": 0.7687648860156516,
+        "lo": 0.7203754675700473
+      },
+      "edit_rate_0.2": {
+        "hi": 0.8072830292979547,
+        "lo": 0.7662346711259754
+      },
+      "edit_rate_0.4": {
+        "hi": 0.8522164096916299,
+        "lo": 0.8162150808653644
+      }
+    },
+    "signature": {
+      "edit_rate_0": {
+        "hi": 0.0,
+        "lo": 0.0
+      },
+      "edit_rate_0.05": {
+        "hi": 0.0,
+        "lo": 0.0
+      },
+      "edit_rate_0.1": {
+        "hi": 0.0,
+        "lo": 0.0
+      },
+      "edit_rate_0.2": {
+        "hi": 0.0,
+        "lo": 0.0
+      },
+      "edit_rate_0.4": {
+        "hi": 0.0,
+        "lo": 0.0
+      }
+    }
+  },
+  "bootstrap_resamples": 1000,
+  "call_share": 0.6,
+  "drop_prob": 0.05,
+  "insert_prob": 0.05,
+  "provenance": {
+    "command": "agentreplay stalematch --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --edit-rates 0,0.05,0.1,0.2,0.4 --out results/2080-stalematch.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T09:00:02Z",
+    "wall_s": 0.082788835
+  },
+  "seed": 7,
+  "served_calls": {
+    "edit_rate_0": 14468,
+    "edit_rate_0.05": 14506,
+    "edit_rate_0.1": 14459,
+    "edit_rate_0.2": 14479,
+    "edit_rate_0.4": 14477
+  },
+  "signature_miss_rate": {
+    "edit_rate_0": 0.048037047276748686,
+    "edit_rate_0.05": 0.09596029229284433,
+    "edit_rate_0.1": 0.144408326993568,
+    "edit_rate_0.2": 0.2454589405345673,
+    "edit_rate_0.4": 0.433515231056158
+  },
+  "trajectories": 200,
+  "turns": 120,
+  "wrong_entry_rate": {
+    "always_first": {
+      "edit_rate_0": 0.9869366878628698,
+      "edit_rate_0.05": 0.987453467530677,
+      "edit_rate_0.1": 0.9884501002835604,
+      "edit_rate_0.2": 0.989018578631121,
+      "edit_rate_0.4": 0.9928852662844512
+    },
+    "position": {
+      "edit_rate_0": 0.7028614874205142,
+      "edit_rate_0.05": 0.7417620295050324,
+      "edit_rate_0.1": 0.7447264679438412,
+      "edit_rate_0.2": 0.7872090613992679,
+      "edit_rate_0.4": 0.834841472680804
+    },
+    "signature": {
+      "edit_rate_0": 0.0,
+      "edit_rate_0.05": 0.0,
+      "edit_rate_0.1": 0.0,
+      "edit_rate_0.2": 0.0,
+      "edit_rate_0.4": 0.0
+    }
+  }
+}

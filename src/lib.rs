@@ -27,6 +27,7 @@ pub mod recordedshare;
 pub mod repeatreplay;
 pub mod shuffledtrace;
 pub mod statediff;
+pub mod stalematch;
 pub mod stopmode;
 pub mod streamrestore;
 pub mod toolmiss;

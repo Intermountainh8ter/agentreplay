@@ -292,6 +292,22 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Serve a forked run's tool calls by position or by argument signature and
+    /// report the wrong-entry rate per rule and edit rate.
+    Stalematch {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        trajectories: usize,
+        #[arg(long)]
+        turns: usize,
+        #[arg(long)]
+        call_share: f64,
+        #[arg(long, value_delimiter = ',')]
+        edit_rates: Vec<f64>,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Mutate tool arguments, results and call presence and report the miss
     /// rate of the replay walk, the presence assertions and the trajectory hash.
     Toolmiss {
@@ -832,6 +848,25 @@ fn main() -> anyhow::Result<()> {
                 "started_at": iso(started),
                 "seeds": [seed],
                 "command": format!("agentreplay oracledisagree --seed {seed} --trajectories {trajectories} --turns {turns} --out {}", out.display()),
+                "hardware": "cpu",
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
+            });
+            std::fs::write(&out, serde_json::to_vec_pretty(&v)?)?;
+            println!("wrote {}", out.display());
+        }
+        Cmd::Stalematch { seed, trajectories, turns, call_share, edit_rates, out } => {
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let t0 = std::time::Instant::now();
+            let r = agentreplay::stalematch::run(seed, trajectories, turns, call_share, &edit_rates);
+            let mut v = serde_json::to_value(&r)?;
+            let rates: Vec<String> = edit_rates.iter().map(|e| e.to_string()).collect();
+            v["provenance"] = serde_json::json!({
+                "started_at": iso(started),
+                "seeds": [seed],
+                "command": format!("agentreplay stalematch --seed {seed} --trajectories {trajectories} --turns {turns} --call-share {call_share} --edit-rates {} --out {}", rates.join(","), out.display()),
                 "hardware": "cpu",
                 "wall_s": t0.elapsed().as_secs_f64(),
                 "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
