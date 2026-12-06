@@ -266,6 +266,20 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Plant one divergence per synthetic trajectory and report how often a
+    /// strict-stop verdict and a report-all verdict disagree on the divergence set.
+    Stopmode {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        trajectories: usize,
+        #[arg(long)]
+        turns: usize,
+        #[arg(long)]
+        cascade_prob: f64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Mutate tool arguments, results and call presence and report the miss
     /// rate of the replay walk, the presence assertions and the trajectory hash.
     Toolmiss {
@@ -770,6 +784,24 @@ fn main() -> anyhow::Result<()> {
                 "started_at": iso(started),
                 "seeds": [seed],
                 "command": format!("agentreplay omission --seed {seed} --trajectories {trajectories} --turns {turns} --witness-capture {witness_capture} --out {}", out.display()),
+                "hardware": "cpu",
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
+            });
+            std::fs::write(&out, serde_json::to_vec_pretty(&v)?)?;
+            println!("wrote {}", out.display());
+        }
+        Cmd::Stopmode { seed, trajectories, turns, cascade_prob, out } => {
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let t0 = std::time::Instant::now();
+            let r = agentreplay::stopmode::run(seed, trajectories, turns, cascade_prob);
+            let mut v = serde_json::to_value(&r)?;
+            v["provenance"] = serde_json::json!({
+                "started_at": iso(started),
+                "seeds": [seed],
+                "command": format!("agentreplay stopmode --seed {seed} --trajectories {trajectories} --turns {turns} --cascade-prob {cascade_prob} --out {}", out.display()),
                 "hardware": "cpu",
                 "wall_s": t0.elapsed().as_secs_f64(),
                 "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],

@@ -1,0 +1,45 @@
+{
+  "cascade_prob": 0.5,
+  "per_kind": {
+    "argument": {
+      "set_disagreement_rate": 0.38235294117647056,
+      "set_disagreements": 26,
+      "trajectories": 68
+    },
+    "reorder": {
+      "set_disagreement_rate": 1.0,
+      "set_disagreements": 64,
+      "trajectories": 64
+    },
+    "text_only": {
+      "set_disagreement_rate": 0.0,
+      "set_disagreements": 0,
+      "trajectories": 68
+    }
+  },
+  "provenance": {
+    "command": "agentreplay stopmode --seed 7 --trajectories 200 --turns 120 --cascade-prob 0.5 --out results/2063-stopmode.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T07:32:26Z",
+    "wall_s": 0.012427821
+  },
+  "seed": 7,
+  "turns": 120,
+  "verdicts": {
+    "closed_form": 0.3333333333333333,
+    "strict_vs_report_disagreement_rate": 0.45,
+    "strict_vs_report_disagreements": 90,
+    "trajectories": 200,
+    "verdict_disagreement_rate": 0.0,
+    "verdict_disagreements": 0
+  }
+}

@@ -165,3 +165,13 @@ Hypothesis: over 200 synthetic 120-turn trajectories (seed 7, call share 0.6), o
 Metric: `/per_fault/omission/chain_only_detected_rate`. Expected: equals 0.0; witness-assisted rate (`/per_fault/omission/witness_detected_rate`) about 0.9, range 0.85 to 0.95.
 
 Falsifier: any pre-hash omission flagged by the chain-only check, any post-hash modification or deletion missed by it, or a witness-assisted omission detection rate outside 0.85 to 0.95.
+
+## 2026-12-06T07:31:55Z stopmode proposal:fc1e65af28a420d0c48207dffbb71266d13461db34cc7436743f344325707b8f
+
+Hypothesis: over 200 synthetic 120-turn trajectories (seed 7) with one planted divergence each, drawn uniformly from reorder, argument change and text-only change, a strict-stop replay (reports the first differing step only) and a report-all replay (reports every differing step) agree on whether the run diverged in every trajectory. They disagree on the reported divergence set whenever a second downstream divergence was induced; the induced second divergence applies with probability 0.5 to reorder and argument-change plants only, so the closed-form disagreement rate is 0.5 x 2/3 = 0.3333.
+
+Metric: `/verdicts/strict_vs_report_disagreement_rate`. Expected: at least 0.30 (range 0.30-0.37).
+
+Falsifier: a disagreement rate below 0.25 or above 0.45 over 200 trajectories at seed 7, or any trajectory where the two modes disagree on whether the run diverged.
+
+Result note (stopmode): observed 0.45, at the upper edge of the falsifier bound and above the closed form 0.3333 because a reorder swap changes two steps without any cascade; the closed form did not account for that.

@@ -198,3 +198,9 @@ Reproduce: `cargo run --locked -q --release -- hiddendiv --seed 7 --trajectories
 `agentreplay omission` applies one seeded fault per trajectory copy (post-hash modification, post-hash deletion, pre-hash omission of a response step) and scores a chain-only check against a check that also compares an independent witness record capturing each step with probability 0.9.
 In `results/2046-omission.json` the chain-only check detects 0.0 of 200 pre-hash omissions and 1.0 of 200 post-hash modifications and deletions; the witness-assisted check detects 0.925 of the omissions.
 Reproduce: `cargo run --locked -q --release -- omission --seed 7 --trajectories 200 --turns 120 --witness-capture 0.9 --out results/2046-omission.json`
+
+## Strict-stop versus report-all
+
+`agentreplay stopmode` plants one divergence per synthetic trajectory (reordered responses, changed tool arguments, or a text-only change) and compares a strict-stop verdict (first differing step) with a report-all verdict (every differing step). A second downstream divergence is induced with probability 0.5 for reorder and argument plants.
+In `results/2063-stopmode.json` over 200 trajectories the two modes disagree on whether the run diverged in 0.0 and on the reported divergence set in 0.45 (closed form 0.3333333333333333). A swap of two responses changes two positions by itself, so the reorder plants disagree in 1.0 of 64, argument plants in 0.38235294117647056 of 68 and text-only plants in 0.0 of 68.
+Reproduce: `cargo run --locked -q --release -- stopmode --seed 7 --trajectories 200 --turns 120 --cascade-prob 0.5 --out results/2063-stopmode.json`
