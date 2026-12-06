@@ -9,6 +9,7 @@
 pub mod aggshare;
 pub mod boundary;
 pub mod chance;
+pub mod ckptgap;
 pub mod consistency;
 pub mod cutpoint;
 pub mod driftscore;

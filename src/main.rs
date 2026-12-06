@@ -328,6 +328,22 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// SIMULATED: detection rate of a chain-only check and a periodic-checkpoint
+    /// check when the last m turns are removed.
+    Ckptgap {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        trajectories: usize,
+        #[arg(long)]
+        turns: usize,
+        #[arg(long, value_delimiter = ',')]
+        periods: Vec<usize>,
+        #[arg(long, value_delimiter = ',')]
+        truncations: Vec<usize>,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// SIMULATED: detection rate of a chain-only and a witness-assisted check
     /// against the fraction of response steps dropped before hashing.
     Dropfrac {
@@ -922,6 +938,26 @@ fn main() -> anyhow::Result<()> {
                 "started_at": iso(started),
                 "seeds": [seed],
                 "command": format!("agentreplay unrecorded --seed {seed} --trajectories {trajectories} --turns {turns} --call-share {call_share} --novel-prob {novel_prob} --reorder-prob {reorder_prob} --depths {} --out {}", ds.join(","), out.display()),
+                "hardware": "cpu",
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
+            });
+            std::fs::write(&out, serde_json::to_vec_pretty(&v)?)?;
+            println!("wrote {}", out.display());
+        }
+        Cmd::Ckptgap { seed, trajectories, turns, periods, truncations, out } => {
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let t0 = std::time::Instant::now();
+            let r = agentreplay::ckptgap::run(seed, trajectories, turns, &periods, &truncations);
+            let mut v = serde_json::to_value(&r)?;
+            let ps: Vec<String> = periods.iter().map(|e| e.to_string()).collect();
+            let ms: Vec<String> = truncations.iter().map(|e| e.to_string()).collect();
+            v["provenance"] = serde_json::json!({
+                "started_at": iso(started),
+                "seeds": [seed],
+                "command": format!("agentreplay ckptgap --seed {seed} --trajectories {trajectories} --turns {turns} --periods {} --truncations {} --out {}", ps.join(","), ms.join(","), out.display()),
                 "hardware": "cpu",
                 "wall_s": t0.elapsed().as_secs_f64(),
                 "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],

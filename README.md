@@ -239,3 +239,14 @@ fraction; the witness rate is 0.9230769230769231 at drop fraction 0.01 (156
 runs with a drop), 0.9666666666666667 at 0.02 and 0.995 at 0.05. Dropping only
 the final response step gives a witness rate of 0.88 and a chain-only rate of 0.0.
 Reproduce: `cargo run --locked -q --release -- dropfrac --seed 7 --trajectories 200 --turns 120 --witness-capture 0.9 --fractions 0.01,0.02,0.05 --out results/2134-dropfrac.json`
+
+## Checkpoint gap under tail truncation (SIMULATED)
+
+`agentreplay ckptgap` removes the last m turns (and the terminal step) of
+synthetic 120-turn runs and reports the detection rate of a chain-only check
+and of a check against a checkpoint taken every c turns. No real agent is run.
+In `results/2139-ckptgap.json` the chain-only rate is 0.0 in every row. At c=50
+(latest checkpoint at turn 100) the checkpoint rate is 0.0 at m=5 and 1.0 at
+m=21; at c=10 it is 1.0 at m=5. At c=30 the latest checkpoint falls at turn 120,
+so the rate is 1.0 at m=5.
+Reproduce: `cargo run --locked -q --release -- ckptgap --seed 7 --trajectories 200 --turns 120 --periods 50,30,10 --truncations 5,21,60 --out results/2139-ckptgap.json`

@@ -209,3 +209,13 @@ Metric: `/detection_rate_by_drop_fraction/f0.01/witness`. Expected: about 0.946 
 Falsifier: witness rate at drop fraction 0.01 outside 0.90 to 0.98, any chain-only detection of a pre-hash drop, or a witness rate that falls as drop fraction rises from 0.01 to 0.05.
 
 Result note (dropfrac): observed witness rate 0.9230769230769231 at drop fraction 0.01, inside the 0.90-0.98 range; chain-only 0.0 everywhere; witness rate rose with drop fraction.
+
+## 2026-12-06T14:51:32Z ckptgap proposal:b53b80e691f5763bb4702cd5d64c165d138ff5cf64f2e5b76fbe005b2d3d630b
+
+Hypothesis: on 200 synthetic 120-turn trajectories (seed 7), with the last m=5 turns removed, a checkpoint taken every c=50 turns (latest at turn 100) detects the truncation in 0.0 of trajectories because the cut does not cross the latest checkpoint, while c=10 detects 1.0; a chain-only self-check detects 0.0 at every c and m. Detection reaches 1.0 once m exceeds 20. SIMULATED: no real agent is run.
+
+Metric: `/rows/0/detection_rate` (row 0 is c=50, m=5). Expected: 0.0.
+
+Falsifier: any nonzero detection_rate at c=50, m=5, any nonzero chain-only detection, or detection below 1.0 at m=21.
+
+Result note (ckptgap): row 0 detection_rate 0.0 as expected; chain-only 0.0 everywhere; 1.0 at m=21 for c=50. c=30 gives a checkpoint at turn 120, so it detects at m=5.

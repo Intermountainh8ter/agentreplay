@@ -1,0 +1,76 @@
+{
+  "provenance": {
+    "command": "agentreplay ckptgap --seed 7 --trajectories 200 --turns 120 --periods 50,30,10 --truncations 5,21,60 --out results/2139-ckptgap.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T14:51:47Z",
+    "wall_s": 2.2812321300000002
+  },
+  "rows": [
+    {
+      "chain_only_rate": 0.0,
+      "detection_rate": 0.0,
+      "period": 50,
+      "truncation": 5
+    },
+    {
+      "chain_only_rate": 0.0,
+      "detection_rate": 1.0,
+      "period": 50,
+      "truncation": 21
+    },
+    {
+      "chain_only_rate": 0.0,
+      "detection_rate": 1.0,
+      "period": 50,
+      "truncation": 60
+    },
+    {
+      "chain_only_rate": 0.0,
+      "detection_rate": 1.0,
+      "period": 30,
+      "truncation": 5
+    },
+    {
+      "chain_only_rate": 0.0,
+      "detection_rate": 1.0,
+      "period": 30,
+      "truncation": 21
+    },
+    {
+      "chain_only_rate": 0.0,
+      "detection_rate": 1.0,
+      "period": 30,
+      "truncation": 60
+    },
+    {
+      "chain_only_rate": 0.0,
+      "detection_rate": 1.0,
+      "period": 10,
+      "truncation": 5
+    },
+    {
+      "chain_only_rate": 0.0,
+      "detection_rate": 1.0,
+      "period": 10,
+      "truncation": 21
+    },
+    {
+      "chain_only_rate": 0.0,
+      "detection_rate": 1.0,
+      "period": 10,
+      "truncation": 60
+    }
+  ],
+  "seed": 7,
+  "trajectories": 200,
+  "turns": 120
+}
