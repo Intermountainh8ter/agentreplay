@@ -227,3 +227,15 @@ In `results/2085-unrecorded.json` (novel-route probability 0.02, reorder
 probability 0.05) the share is 0.21 at depth 100, 0.51 at depth 60, 0.725 at
 depth 0 and 0.0 at depth 120. The reorder-only share at depth 100 is 0.335.
 Reproduce: `cargo run --locked -q --release -- unrecorded --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --novel-prob 0.02 --reorder-prob 0.05 --depths 0,60,100,120 --out results/2085-unrecorded.json`
+
+## Drop-before-logging detection (SIMULATED)
+
+`agentreplay dropfrac` drops each response step of synthetic runs before
+hashing with a given probability and reports the detection rate, among runs
+with at least one drop, of a chain-only check and of an independent witness
+that captured each step with probability 0.9. No real agent is run.
+In `results/2134-dropfrac.json` the chain-only rate is 0.0 at every drop
+fraction; the witness rate is 0.9230769230769231 at drop fraction 0.01 (156
+runs with a drop), 0.9666666666666667 at 0.02 and 0.995 at 0.05. Dropping only
+the final response step gives a witness rate of 0.88 and a chain-only rate of 0.0.
+Reproduce: `cargo run --locked -q --release -- dropfrac --seed 7 --trajectories 200 --turns 120 --witness-capture 0.9 --fractions 0.01,0.02,0.05 --out results/2134-dropfrac.json`

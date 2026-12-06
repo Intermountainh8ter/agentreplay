@@ -1,0 +1,43 @@
+{
+  "detection_rate_by_drop_fraction": {
+    "f0.01": {
+      "chain_only": 0.0,
+      "trajectories_with_drop": 156,
+      "witness": 0.9230769230769231
+    },
+    "f0.02": {
+      "chain_only": 0.0,
+      "trajectories_with_drop": 180,
+      "witness": 0.9666666666666667
+    },
+    "f0.05": {
+      "chain_only": 0.0,
+      "trajectories_with_drop": 200,
+      "witness": 0.995
+    }
+  },
+  "final_step_drop": {
+    "chain_only": 0.0,
+    "trajectories_with_drop": 200,
+    "witness": 0.88
+  },
+  "provenance": {
+    "command": "agentreplay dropfrac --seed 7 --trajectories 200 --turns 120 --witness-capture 0.9 --fractions 0.01,0.02,0.05 --out results/2134-dropfrac.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T14:27:07Z",
+    "wall_s": 0.611145062
+  },
+  "seed": 7,
+  "trajectories": 200,
+  "turns": 120,
+  "witness_capture": 0.9
+}

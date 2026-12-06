@@ -12,6 +12,7 @@ pub mod chance;
 pub mod consistency;
 pub mod cutpoint;
 pub mod driftscore;
+pub mod dropfrac;
 pub mod emptyfloor;
 pub mod hashdetect;
 pub mod hiddendiv;

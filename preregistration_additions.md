@@ -199,3 +199,13 @@ Hypothesis: on 200 synthetic 120-turn trajectories (seed 7, call share 0.6) fork
 Metric: `/unrecorded_route_share_by_depth/d100`. Expected: about 0.21, range 0.15 to 0.30.
 
 Falsifier: share at depth 100 outside 0.15 to 0.30 over 200 trajectories at seed 7, non-zero share at depth 120, or a non-monotone share across depths 120, 100, 60, 0.
+
+## 2026-12-06T14:26:25Z dropfrac proposal:88a9af5d24c0d6a5234d52fc0b294d0819ced1896cd4d3d98f599a1308e8e712
+
+Hypothesis: on 200 synthetic 120-turn trajectories (seed 7), where each response step is dropped before hashing with probability 0.01 (trajectories with at least one drop only), a chain-only check detects 0.0 of drops, while a witness capturing each step independently with probability 0.9 detects about 0.946 (closed form: expectation of 1-0.1^k over Binomial(120,0.01) conditioned on k>=1), rising towards 1.0 as drop fraction grows to 0.05. A single dropped final step is detected by the witness in about 0.9 of trajectories and by the chain in 0.0. SIMULATED: no real agent is run.
+
+Metric: `/detection_rate_by_drop_fraction/f0.01/witness`. Expected: about 0.946 (range 0.90-0.98); chain-only 0.0.
+
+Falsifier: witness rate at drop fraction 0.01 outside 0.90 to 0.98, any chain-only detection of a pre-hash drop, or a witness rate that falls as drop fraction rises from 0.01 to 0.05.
+
+Result note (dropfrac): observed witness rate 0.9230769230769231 at drop fraction 0.01, inside the 0.90-0.98 range; chain-only 0.0 everywhere; witness rate rose with drop fraction.

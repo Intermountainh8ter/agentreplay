@@ -328,6 +328,22 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// SIMULATED: detection rate of a chain-only and a witness-assisted check
+    /// against the fraction of response steps dropped before hashing.
+    Dropfrac {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        trajectories: usize,
+        #[arg(long)]
+        turns: usize,
+        #[arg(long)]
+        witness_capture: f64,
+        #[arg(long, value_delimiter = ',')]
+        fractions: Vec<f64>,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Mutate tool arguments, results and call presence and report the miss
     /// rate of the replay walk, the presence assertions and the trajectory hash.
     Toolmiss {
@@ -906,6 +922,25 @@ fn main() -> anyhow::Result<()> {
                 "started_at": iso(started),
                 "seeds": [seed],
                 "command": format!("agentreplay unrecorded --seed {seed} --trajectories {trajectories} --turns {turns} --call-share {call_share} --novel-prob {novel_prob} --reorder-prob {reorder_prob} --depths {} --out {}", ds.join(","), out.display()),
+                "hardware": "cpu",
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
+            });
+            std::fs::write(&out, serde_json::to_vec_pretty(&v)?)?;
+            println!("wrote {}", out.display());
+        }
+        Cmd::Dropfrac { seed, trajectories, turns, witness_capture, fractions, out } => {
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let t0 = std::time::Instant::now();
+            let r = agentreplay::dropfrac::run(seed, trajectories, turns, witness_capture, &fractions);
+            let mut v = serde_json::to_value(&r)?;
+            let fs: Vec<String> = fractions.iter().map(|e| e.to_string()).collect();
+            v["provenance"] = serde_json::json!({
+                "started_at": iso(started),
+                "seeds": [seed],
+                "command": format!("agentreplay dropfrac --seed {seed} --trajectories {trajectories} --turns {turns} --witness-capture {witness_capture} --fractions {} --out {}", fs.join(","), out.display()),
                 "hardware": "cpu",
                 "wall_s": t0.elapsed().as_secs_f64(),
                 "data_sources": [{"url": "synthetic: seeded generator in-repo", "license": "MIT"}],
