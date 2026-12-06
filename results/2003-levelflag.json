@@ -1,0 +1,70 @@
+{
+  "always_diverge_flag_rate": {
+    "final_decision": 1.0,
+    "hash": 1.0,
+    "tool_sequence": 1.0
+  },
+  "bootstrap_ci95_mixed": {
+    "final_decision": [
+      0.0,
+      0.015
+    ],
+    "hash": [
+      1.0,
+      1.0
+    ],
+    "tool_sequence": [
+      0.23,
+      0.36
+    ]
+  },
+  "call_share": 0.6,
+  "control_flag_rate": {
+    "final_decision": 0.0,
+    "hash": 0.0,
+    "tool_sequence": 0.0
+  },
+  "divergence_flag_rate_by_level_and_perturbation": {
+    "final_decision": {
+      "decision_flip": 0.01694915254237288,
+      "mixed": 0.005,
+      "tool_result": 0.0,
+      "whitespace": 0.0
+    },
+    "hash": {
+      "decision_flip": 1.0,
+      "mixed": 1.0,
+      "tool_result": 1.0,
+      "whitespace": 1.0
+    },
+    "tool_sequence": {
+      "decision_flip": 1.0,
+      "mixed": 0.295,
+      "tool_result": 0.0,
+      "whitespace": 0.0
+    }
+  },
+  "perturbation_counts": {
+    "decision_flip": 59,
+    "tool_result": 69,
+    "whitespace": 72
+  },
+  "provenance": {
+    "command": "agentreplay levelflag --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --out results/2003-levelflag.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T02:55:15Z",
+    "wall_s": 0.301296585
+  },
+  "seed": 7,
+  "trajectories": 200,
+  "turns": 120
+}

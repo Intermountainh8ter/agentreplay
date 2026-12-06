@@ -141,3 +141,11 @@ Hypothesis: over 200 synthetic 120-turn trajectories (seed 7, call share 0.6) in
 Metric: `/statediff/output_match_state_mismatch_rate`. Expected: about 0.077 (range 0.04-0.12); output mismatch rate exactly 0.0.
 
 Falsifier: output_match_state_mismatch_rate outside 0.04 to 0.12, or any trajectory whose output bytes differ from the record under the state-corrupting stub.
+
+## 2026-12-06T02:54:59Z levelflag proposal:32123d798addea83f782ad9d37390cfdd440f66da75c53e70a314ab552a83efd
+
+Hypothesis: over 200 synthetic 120-turn trajectories (seed 7, call share 0.6), each given one perturbation drawn uniformly from {whitespace-only change to a model response, change of one model response that flips its tool-call decision, change of one tool result carrying no call}, the chained-hash level flags 1.0 of trajectories, the tool-name-sequence level flags about 1/3 (only the decision flip), and the final-decision level flags at most 1/3; the no-perturbation control flags 0.0 at every level.
+
+Metric: `/divergence_flag_rate_by_level_and_perturbation/tool_sequence/mixed`. Expected: about 0.333 (range 0.25-0.42); hash level 1.0; control 0.0.
+
+Falsifier: the hash level flags below 1.0, the control flags above 0.0 at any level, or the tool-name-sequence flagged share falls outside 0.25 to 0.42.
