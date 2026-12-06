@@ -1,0 +1,30 @@
+{
+  "call_share": 0.6,
+  "model_calls": 0,
+  "provenance": {
+    "command": "agentreplay hiddendiv --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --redraw-prob 0.001 --vocab 8 --out results/2009-hiddendiv.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T03:25:18Z",
+    "wall_s": 0.009936033
+  },
+  "redraw_prob": 0.001,
+  "seed": 7,
+  "summary": {
+    "diverged_pass_flag_matches": 26,
+    "diverged_share": 0.13,
+    "diverged_trajectories": 26,
+    "hidden_divergence_fraction": 1.0
+  },
+  "trajectories": 200,
+  "turns": 120,
+  "vocab": 8
+}

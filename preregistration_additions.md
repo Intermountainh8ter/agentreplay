@@ -149,3 +149,11 @@ Hypothesis: over 200 synthetic 120-turn trajectories (seed 7, call share 0.6), e
 Metric: `/divergence_flag_rate_by_level_and_perturbation/tool_sequence/mixed`. Expected: about 0.333 (range 0.25-0.42); hash level 1.0; control 0.0.
 
 Falsifier: the hash level flags below 1.0, the control flags above 0.0 at any level, or the tool-name-sequence flagged share falls outside 0.25 to 0.42.
+
+## 2026-12-06T03:25:07Z hiddendiv proposal:d064ee9bcf5cbee5a0791af035a9fc5df39f5489e6490b5b4bfe0481225ecd5e
+
+Hypothesis: over 200 synthetic 120-turn trajectories (seed 7, call share 0.6), a stub that re-draws each response with probability 0.001 (vocabulary 8, one value equal to the record) leaves at least half of the diverged trajectories (any response differs from the record) with a terminal pass flag identical to the record. In the synthetic model the pass flag is decided by the final response alone, so a re-draw changes it only when it lands on that response.
+
+Metric: `/summary/hidden_divergence_fraction`. Expected: at least 0.5 (range 0.5-1.0).
+
+Falsifier: hidden_divergence_fraction below 0.5 over 200 trajectories at seed 7, or no diverged trajectories at all.

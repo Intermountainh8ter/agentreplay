@@ -186,3 +186,9 @@ Reproduce: `cargo run --locked -q --release -- statediff --seed 7 --trajectories
 `agentreplay levelflag` gives each synthetic trajectory one seeded perturbation (whitespace-only change to a model response, a flipped tool-call decision, or a changed tool result) and reports the flagged share at three comparison levels.
 In `results/2003-levelflag.json` over 200 trajectories the chained-hash level flags 1.0, the tool-name-sequence level 0.295 (bootstrap 95% interval 0.23 to 0.36) and the final-decision level 0.005; the no-perturbation control flags 0.0 at every level.
 Reproduce: `cargo run --locked -q --release -- levelflag --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --out results/2003-levelflag.json`
+
+## Hidden divergence
+
+`agentreplay hiddendiv` replays synthetic trajectories against a stub that re-draws each response with a small probability, and reports the share of diverged trajectories whose terminal pass flag still matches the record. In the synthetic model the pass flag is decided by the final response alone.
+In `results/2009-hiddendiv.json` 26 of 200 trajectories diverge (share 0.13) and 26 of those 26 keep the recorded pass flag (hidden_divergence_fraction 1.0).
+Reproduce: `cargo run --locked -q --release -- hiddendiv --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --redraw-prob 0.001 --vocab 8 --out results/2009-hiddendiv.json`
