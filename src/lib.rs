@@ -31,6 +31,7 @@ pub mod stalematch;
 pub mod stopmode;
 pub mod streamrestore;
 pub mod toolmiss;
+pub mod unrecorded;
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};

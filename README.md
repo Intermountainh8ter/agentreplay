@@ -216,3 +216,14 @@ Reproduce: `cargo run --locked -q --release -- oracledisagree --seed 7 --traject
 `agentreplay stalematch` serves a forked run's tool calls from the recording by position or by argument signature, with drop probability 0.05 and insert probability 0.05, and reports the wrong-entry rate per rule and edit rate. A signature miss returns nothing and is counted separately; call arguments carry a unique id, so the signature rule cannot return a wrong entry by construction.
 In `results/2080-stalematch.json` at edit rate 0.2 position matching returns a wrong entry for 0.7872 of served calls (bootstrap 95% interval 0.7662 to 0.8073), signature matching for 0.0, and the always-first-entry row for 0.989; the signature rule misses 0.2455 of calls at that edit rate. Position matching is already wrong for 0.7029 of calls at edit rate 0, because the drops and inserts shift every later index.
 Reproduce: `cargo run --locked -q --release -- stalematch --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --edit-rates 0,0.05,0.1,0.2,0.4 --out results/2080-stalematch.json`
+
+## Unrecorded-route share (SIMULATED)
+
+`agentreplay unrecorded` forks synthetic recorded runs at a depth and lets the
+simulated agent take a never-recorded tool call with a per-call probability, or
+swap adjacent calls (which reuses recorded calls). It reports the share of forks
+that reach a call with no recording. No real agent is run.
+In `results/2085-unrecorded.json` (novel-route probability 0.02, reorder
+probability 0.05) the share is 0.21 at depth 100, 0.51 at depth 60, 0.725 at
+depth 0 and 0.0 at depth 120. The reorder-only share at depth 100 is 0.335.
+Reproduce: `cargo run --locked -q --release -- unrecorded --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --novel-prob 0.02 --reorder-prob 0.05 --depths 0,60,100,120 --out results/2085-unrecorded.json`

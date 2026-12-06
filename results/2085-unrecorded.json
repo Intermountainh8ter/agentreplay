@@ -1,0 +1,41 @@
+{
+  "call_share": 0.6,
+  "forked_calls_by_depth": {
+    "d0": 14505,
+    "d100": 2413,
+    "d120": 0,
+    "d60": 7229
+  },
+  "novel_prob": 0.02,
+  "provenance": {
+    "command": "agentreplay unrecorded --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --novel-prob 0.02 --reorder-prob 0.05 --depths 0,60,100,120 --out results/2085-unrecorded.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T09:17:30Z",
+    "wall_s": 0.030137078
+  },
+  "reorder_only_share_by_depth": {
+    "d0": 0.27,
+    "d100": 0.335,
+    "d120": 0.0,
+    "d60": 0.41
+  },
+  "reorder_prob": 0.05,
+  "seed": 7,
+  "trajectories": 200,
+  "turns": 120,
+  "unrecorded_route_share_by_depth": {
+    "d0": 0.725,
+    "d100": 0.21,
+    "d120": 0.0,
+    "d60": 0.51
+  }
+}

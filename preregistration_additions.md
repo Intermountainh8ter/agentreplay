@@ -191,3 +191,11 @@ Hypothesis: on synthetic trajectories where each tool call's arguments are edite
 Metric: `/wrong_entry_rate/position/edit_rate_0.2`. Expected: at least 0.15 (range 0.15-1.0); signature rate below 0.02.
 
 Falsifier: position wrong-entry rate at edit rate 0.2 below 0.15, or signature rate at or above 0.02.
+
+## 2026-12-06T09:16:46Z unrecorded proposal:587d97741d6bfe1947fcb87e8be22d97d607e242a0cac9e16d14c323ff29d0ac
+
+Hypothesis: on 200 synthetic 120-turn trajectories (seed 7, call share 0.6) forked at depth 100, with a per-call novel-route probability of 0.02 and a per-call adjacent-reorder probability of 0.05, the share of forks that reach at least one unrecorded call is within 0.15 to 0.30 (closed form 1-(1-0.6*0.02)^20 = 0.214), rises as the fork depth shrinks (about 0.51 at depth 60), and is 0.0 at depth 120. Reorder-only forks count no unrecorded calls and are reported separately. SIMULATED: no real agent is run.
+
+Metric: `/unrecorded_route_share_by_depth/d100`. Expected: about 0.21, range 0.15 to 0.30.
+
+Falsifier: share at depth 100 outside 0.15 to 0.30 over 200 trajectories at seed 7, non-zero share at depth 120, or a non-monotone share across depths 120, 100, 60, 0.
