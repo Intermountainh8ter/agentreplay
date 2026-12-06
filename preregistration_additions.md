@@ -133,3 +133,11 @@ Hypothesis: over 200 seeded synthetic trajectories of 120 turns (seed 7), 20 rep
 Metric: `/replay/byte_identical_share`. Expected: 1.0 for the recorded endpoint; the re-drawing stub share (`/replay/redraw_stub_byte_identical_share`) at most 0.2.
 
 Falsifier: any trajectory whose 20 recorded-endpoint replays are not all byte-identical (share below 1.0), or a re-drawing stub share above 0.2.
+
+## 2026-12-06T00:52:23Z statediff proposal:d9f3da03c5ad0ef053cb422c652c8612c721fefd65b378ccc2c3a524eba43338
+
+Hypothesis: over 200 synthetic 120-turn trajectories (seed 7, call share 0.6) in which each tool call writes one of 8 keys uniformly, a replay stub that reproduces every response byte but silently corrupts each state write with probability 0.01 is byte-identical on output in every trajectory (output mismatch 0.0), while its final state differs in about 1-0.99^8 = 0.077 of trajectories (only the last write per key survives), against about 0.51 if any corrupted write counted.
+
+Metric: `/statediff/output_match_state_mismatch_rate`. Expected: about 0.077 (range 0.04-0.12); output mismatch rate exactly 0.0.
+
+Falsifier: output_match_state_mismatch_rate outside 0.04 to 0.12, or any trajectory whose output bytes differ from the record under the state-corrupting stub.

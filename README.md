@@ -174,3 +174,9 @@ Reproduce: `cargo run --locked -q --release -- matchersweep --seed 7 --trajector
 `agentreplay repeatreplay` replays each synthetic trajectory 20 times against the recorded endpoint and against a stub that re-draws a response with probability 0.001.
 In `results/1603-repeatreplay.json` the recorded endpoint gives a byte-identical share of 1.0 with 0 model calls, and the re-drawing stub 0.095 of 200 trajectories (closed form 0.1223439074647696).
 Reproduce: `cargo run --locked -q --release -- repeatreplay --seed 7 --trajectories 200 --turns 120 --repeats 20 --redraw-prob 0.001 --vocab 8 --out results/1603-repeatreplay.json`
+
+## State-diff floor
+
+`agentreplay statediff` replays synthetic trajectories whose tool calls each write one of 8 keys, with a stub that reproduces every response byte but corrupts each state write with probability 0.01.
+In `results/1965-statediff.json` the output mismatch rate is 0.0, while the final state differs in 0.055 of 200 trajectories (closed form 0.07725530557208005) and any-write divergence is 0.505.
+Reproduce: `cargo run --locked -q --release -- statediff --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --keys 8 --corrupt-prob 0.01 --out results/1965-statediff.json`

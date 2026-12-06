@@ -1,0 +1,30 @@
+{
+  "call_share": 0.6,
+  "closed_form_any_write_rate": 0.5175609115734255,
+  "closed_form_state_mismatch_rate": 0.07725530557208005,
+  "corrupt_prob": 0.01,
+  "keys": 8,
+  "provenance": {
+    "command": "agentreplay statediff --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --keys 8 --corrupt-prob 0.01 --out results/1965-statediff.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T00:52:34Z",
+    "wall_s": 0.007912732
+  },
+  "seed": 7,
+  "statediff": {
+    "any_write_divergence_rate": 0.505,
+    "output_match_state_mismatch_rate": 0.055,
+    "output_mismatch_rate": 0.0
+  },
+  "trajectories": 200,
+  "turns": 120
+}
