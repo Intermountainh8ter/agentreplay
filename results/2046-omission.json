@@ -1,0 +1,44 @@
+{
+  "per_fault": {
+    "deletion": {
+      "chain_only_detected": 200,
+      "chain_only_detected_rate": 1.0,
+      "trajectories": 200,
+      "witness_detected": 200,
+      "witness_detected_rate": 1.0
+    },
+    "modification": {
+      "chain_only_detected": 200,
+      "chain_only_detected_rate": 1.0,
+      "trajectories": 200,
+      "witness_detected": 200,
+      "witness_detected_rate": 1.0
+    },
+    "omission": {
+      "chain_only_detected": 0,
+      "chain_only_detected_rate": 0.0,
+      "trajectories": 200,
+      "witness_detected": 185,
+      "witness_detected_rate": 0.925
+    }
+  },
+  "provenance": {
+    "command": "agentreplay omission --seed 7 --trajectories 200 --turns 120 --witness-capture 0.9 --out results/2046-omission.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator in-repo"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T06:15:01Z",
+    "wall_s": 0.452460642
+  },
+  "seed": 7,
+  "trajectories": 200,
+  "turns": 120,
+  "witness_capture": 0.9
+}

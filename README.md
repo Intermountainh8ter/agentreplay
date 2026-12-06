@@ -192,3 +192,9 @@ Reproduce: `cargo run --locked -q --release -- levelflag --seed 7 --trajectories
 `agentreplay hiddendiv` replays synthetic trajectories against a stub that re-draws each response with a small probability, and reports the share of diverged trajectories whose terminal pass flag still matches the record. In the synthetic model the pass flag is decided by the final response alone.
 In `results/2009-hiddendiv.json` 26 of 200 trajectories diverge (share 0.13) and 26 of those 26 keep the recorded pass flag (hidden_divergence_fraction 1.0).
 Reproduce: `cargo run --locked -q --release -- hiddendiv --seed 7 --trajectories 200 --turns 120 --call-share 0.6 --redraw-prob 0.001 --vocab 8 --out results/2009-hiddendiv.json`
+
+## Omission detection
+
+`agentreplay omission` applies one seeded fault per trajectory copy (post-hash modification, post-hash deletion, pre-hash omission of a response step) and scores a chain-only check against a check that also compares an independent witness record capturing each step with probability 0.9.
+In `results/2046-omission.json` the chain-only check detects 0.0 of 200 pre-hash omissions and 1.0 of 200 post-hash modifications and deletions; the witness-assisted check detects 0.925 of the omissions.
+Reproduce: `cargo run --locked -q --release -- omission --seed 7 --trajectories 200 --turns 120 --witness-capture 0.9 --out results/2046-omission.json`

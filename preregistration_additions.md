@@ -157,3 +157,11 @@ Hypothesis: over 200 synthetic 120-turn trajectories (seed 7, call share 0.6), a
 Metric: `/summary/hidden_divergence_fraction`. Expected: at least 0.5 (range 0.5-1.0).
 
 Falsifier: hidden_divergence_fraction below 0.5 over 200 trajectories at seed 7, or no diverged trajectories at all.
+
+## 2026-12-06T06:14:49Z omission proposal:7b311d0f8bc170492be3e54f88163677372c677856c661d6a7f7f649bdb748ff
+
+Hypothesis: over 200 synthetic 120-turn trajectories (seed 7, call share 0.6), one pre-hash omission of a random LlmResponse step is detected by the chain-only check in 0.0 of trajectories (the chain is computed over the already-shortened record), while post-hash modification and post-hash deletion are detected in 1.0; a witness record that captured each step independently with probability 0.9 detects the pre-hash omission in about 0.9 of trajectories.
+
+Metric: `/per_fault/omission/chain_only_detected_rate`. Expected: equals 0.0; witness-assisted rate (`/per_fault/omission/witness_detected_rate`) about 0.9, range 0.85 to 0.95.
+
+Falsifier: any pre-hash omission flagged by the chain-only check, any post-hash modification or deletion missed by it, or a witness-assisted omission detection rate outside 0.85 to 0.95.
